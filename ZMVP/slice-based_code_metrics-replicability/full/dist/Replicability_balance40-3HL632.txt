@@ -1,0 +1,35 @@
+Dataset : C:\Users\Gillig\slice-based_code_metrics_dataset\ZM_Vul_Prediction2\reproducibility40pct.arff
+Balanced data : true
+Cross-Validation :3Folds
+NN Options : -L 0.01 -M 0.01 -N 2500 -V 0 -S 0 -E 20 -H 6,3,2 -batch-size 128
+
+
+Correctly Classified Instances         292               50      %
+Incorrectly Classified Instances       292               50      %
+Kappa statistic                          0     
+Mean absolute error                      0.5   
+Root mean squared error                  0.5   
+Relative absolute error                 99.9991 %
+Root relative squared error            100      %
+Total Number of Instances              584     
+
+=== Confusion Matrix ===
+
+   a   b   <-- classified as
+  97 195 |   a = no
+  97 195 |   b = yes
+
+=== Detailed Accuracy By Class ===
+
+                 TP Rate  FP Rate  Precision  Recall   F-Measure  MCC      ROC Area  PRC Area  Class
+                 0.332    0.332    0.500      0.332    0.399      0.000    0.447     0.461     no
+                 0.668    0.668    0.500      0.668    0.572      0.000    0.447     0.454     yes
+Weighted Avg.    0.500    0.500    0.500      0.500    0.486      0.000    0.447     0.457     
+
+False Negative Rate : 0.5
+False Positive Rate : 0.5
+FMeasure : 0.4855122310319443
+AreaUnderROC : 0.4471875586413961
+
+Start Time :2021/07/22 11:42:36
+End Time :2021/07/22 11:42:45

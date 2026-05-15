@@ -1,0 +1,2270 @@
+
+Instructions for updating:
+non-resource variables are not supported in the long term
+List parameters {
+        batch_size: 64
+        data_size: full_dataset
+        dataset_name: 6_projects
+        datetime: 2020-9-12-12-38-17
+        display_step: 1
+        embedding_dimension: 100
+        gamma_init: 0.5
+        global_step: <tf.Variable 'global_step:0' shape=() dtype=int32_ref>
+        hidden_size: 128
+        lamda_l2: 0.01
+        learning_rate: 0.0005
+        logging_path: log
+        max_gradient_norm: 1.0
+        num_random_features: 512
+        num_train_steps: 100
+        optimizer: adam
+        running_mode: 1
+        train_gamma: False
+        vocab_assembly_size: 256
+}
+Start training process.
+Start pre-processing data.
+-----------------------------------------------------
+Choosing full dataset ...
+
+x_train (opcode & assembly) (42319,)
+y_train (42319,)
+x_valid (opcode & assembly) (5290,)
+y_valid (5290,)
+x_test (opcode & assembly) (5290,)
+y_test (5290,)
+max-length 300
+vocab_opcode_size 225
+WARNING:tensorflow:From .\main.py:70: GRUCell.__init__ (from tensorflow.python.ops.rnn_cell_impl) is deprecated and will be removed in a future version.
+Instructions for updating:
+This class is equivalent as tf.keras.layers.GRUCell, and will be replaced by that in Tensorflow 2.0.
+WARNING:tensorflow:From .\main.py:72: bidirectional_dynamic_rnn (from tensorflow.python.ops.rnn) is deprecated and will be removed in a future version.
+Instructions for updating:
+Please use `keras.layers.Bidirectional(keras.layers.RNN(cell))`, which is equivalent to this API
+Instructions for updating:
+Please use `keras.layers.RNN(cell)`, which is equivalent to this API
+Please use `layer.add_weight` method instead.
+Call initializer instance with the dtype argument instead of passing it to the constructor
+Call initializer instance with the dtype argument instead of passing it to the constructor
+Use tf.where in 2.0, which has the same broadcast rule as np.where
+2020-12-09 12:43:04.829077: I tensorflow/core/platform/cpu_feature_guard.cc:142] Your CPU supports instructions that this TensorFlow binary was not compiled to use: AVX AVX2
+2020-12-09 12:43:04.846428: I tensorflow/stream_executor/platform/default/dso_loader.cc:44] Successfully opened dynamic library nvcuda.dll
+2020-12-09 12:43:04.896851: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1618] Found device 0 with properties:
+name: GeForce RTX 2070 with Max-Q Design major: 7 minor: 5 memoryClockRate(GHz): 1.305
+pciBusID: 0000:01:00.0
+2020-12-09 12:43:04.914722: I tensorflow/stream_executor/platform/default/dso_loader.cc:44] Successfully opened dynamic library cudart64_100.dll
+2020-12-09 12:43:04.934774: I tensorflow/stream_executor/platform/default/dso_loader.cc:44] Successfully opened dynamic library cublas64_100.dll
+2020-12-09 12:43:04.952084: I tensorflow/stream_executor/platform/default/dso_loader.cc:44] Successfully opened dynamic library cufft64_100.dll
+2020-12-09 12:43:04.967137: I tensorflow/stream_executor/platform/default/dso_loader.cc:44] Successfully opened dynamic library curand64_100.dll
+2020-12-09 12:43:04.986120: I tensorflow/stream_executor/platform/default/dso_loader.cc:44] Successfully opened dynamic library cusolver64_100.dll
+2020-12-09 12:43:05.003797: I tensorflow/stream_executor/platform/default/dso_loader.cc:44] Successfully opened dynamic library cusparse64_100.dll
+2020-12-09 12:43:05.029360: I tensorflow/stream_executor/platform/default/dso_loader.cc:44] Successfully opened dynamic library cudnn64_7.dll
+2020-12-09 12:43:05.040455: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1746] Adding visible gpu devices: 0
+2020-12-09 12:43:05.989903: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1159] Device interconnect StreamExecutor with strength 1 edge matrix:
+2020-12-09 12:43:05.999309: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1165]      0
+2020-12-09 12:43:06.006047: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1178] 0:   N
+2020-12-09 12:43:06.012298: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1304] Created TensorFlow device (/job:localhost/replica:0/task:0/device:GPU:0 with 6308 MB memory) -> physical GPU (device: 0, name: GeForce RTX 2070 with Max-Q Design, pci bus id: 0000:01:00.0, compute capability: 7.5)
+Create the model with fresh parameters
+2020-12-09 12:43:11.096906: I tensorflow/stream_executor/platform/default/dso_loader.cc:44] Successfully opened dynamic library cublas64_100.dll
+Processed 100.00% of mini-batches
+
+global step 0/99 step-time 813.76s average total loss 0.02723
+[eval] total_loss 0.02516
+[eval] cost_sensitive_loss 0.99851
+[eval] accuracy_0 76.03
+[eval] precision_0 3.86
+[eval] f1_0 7.36
+[eval] recall_0 80.65
+[eval] auc_0 78.31
+[eval] accuracy_opt 76.07
+[eval] precision_opt 3.86
+[eval] f1_opt 7.37
+[eval] recall_opt 80.65
+[eval] auc_opt 78.33
+[eval] accuracy_1 98.82
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 50.00
+[eval] n_data_in_strip 2799
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 1/99 step-time 842.83s average total loss 0.01876
+[eval] total_loss 0.01630
+[eval] cost_sensitive_loss 0.99773
+[eval] accuracy_0 98.72
+[eval] precision_0 35.29
+[eval] f1_0 15.19
+[eval] recall_0 9.68
+[eval] auc_0 54.73
+[eval] accuracy_opt 98.72
+[eval] precision_opt 35.29
+[eval] f1_opt 15.19
+[eval] recall_opt 9.68
+[eval] auc_opt 54.73
+[eval] accuracy_1 98.82
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 50.00
+[eval] n_data_in_strip 1435
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 2/99 step-time 829.82s average total loss 0.01645
+[eval] total_loss 0.01513
+[eval] cost_sensitive_loss 0.99528
+[eval] accuracy_0 98.57
+[eval] precision_0 11.76
+[eval] f1_0 5.06
+[eval] recall_0 3.23
+[eval] auc_0 51.47
+[eval] accuracy_opt 98.57
+[eval] precision_opt 11.76
+[eval] f1_opt 5.06
+[eval] recall_opt 3.23
+[eval] auc_opt 51.47
+[eval] accuracy_1 98.82
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 50.00
+[eval] n_data_in_strip 1204
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 3/99 step-time 815.81s average total loss 0.01555
+[eval] total_loss 0.01821
+[eval] cost_sensitive_loss 0.99775
+[eval] accuracy_0 91.04
+[eval] precision_0 6.41
+[eval] f1_0 11.32
+[eval] recall_0 48.39
+[eval] auc_0 69.97
+[eval] accuracy_opt 91.06
+[eval] precision_opt 6.42
+[eval] f1_opt 11.34
+[eval] recall_opt 48.39
+[eval] auc_opt 69.98
+[eval] accuracy_1 98.82
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 50.00
+[eval] n_data_in_strip 1523
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 4/99 step-time 813.73s average total loss 0.01622
+[eval] total_loss 0.01496
+[eval] cost_sensitive_loss 0.97443
+[eval] accuracy_0 98.69
+[eval] precision_0 31.58
+[eval] f1_0 14.81
+[eval] recall_0 9.68
+[eval] auc_0 54.71
+[eval] accuracy_opt 98.69
+[eval] precision_opt 31.58
+[eval] f1_opt 14.81
+[eval] recall_opt 9.68
+[eval] auc_opt 54.71
+[eval] accuracy_1 98.82
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 50.00
+[eval] n_data_in_strip 1197
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 5/99 step-time 816.37s average total loss 0.01457
+[eval] total_loss 0.01397
+[eval] cost_sensitive_loss 0.95448
+[eval] accuracy_0 98.15
+[eval] precision_0 21.31
+[eval] f1_0 21.14
+[eval] recall_0 20.97
+[eval] auc_0 60.02
+[eval] accuracy_opt 98.17
+[eval] precision_opt 21.67
+[eval] f1_opt 21.31
+[eval] recall_opt 20.97
+[eval] auc_opt 60.03
+[eval] accuracy_1 98.82
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 50.00
+[eval] n_data_in_strip 931
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 6/99 step-time 812.40s average total loss 0.01250
+[eval] total_loss 0.01509
+[eval] cost_sensitive_loss 0.96724
+[eval] accuracy_0 98.95
+[eval] precision_0 68.42
+[eval] f1_0 32.10
+[eval] recall_0 20.97
+[eval] auc_0 60.43
+[eval] accuracy_opt 98.95
+[eval] precision_opt 68.42
+[eval] f1_opt 32.10
+[eval] recall_opt 20.97
+[eval] auc_opt 60.43
+[eval] accuracy_1 98.84
+[eval] precision_1 100.00
+[eval] f1_1 3.17
+[eval] recall_1 1.61
+[eval] auc_1 50.81
+[eval] n_data_in_strip 738
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 7/99 step-time 826.18s average total loss 0.01089
+[eval] total_loss 0.01275
+[eval] cost_sensitive_loss 0.97315
+[eval] accuracy_0 98.99
+[eval] precision_0 62.16
+[eval] f1_0 46.46
+[eval] recall_0 37.10
+[eval] auc_0 68.41
+[eval] accuracy_opt 98.99
+[eval] precision_opt 62.16
+[eval] f1_opt 46.46
+[eval] recall_opt 37.10
+[eval] auc_opt 68.41
+[eval] accuracy_1 98.97
+[eval] precision_1 100.00
+[eval] f1_1 22.86
+[eval] recall_1 12.90
+[eval] auc_1 56.45
+[eval] n_data_in_strip 648
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 8/99 step-time 816.95s average total loss 0.00882
+[eval] total_loss 0.01068
+[eval] cost_sensitive_loss 0.99787
+[eval] accuracy_0 96.80
+[eval] precision_0 22.68
+[eval] f1_0 34.38
+[eval] recall_0 70.97
+[eval] auc_0 84.04
+[eval] accuracy_opt 96.80
+[eval] precision_opt 22.68
+[eval] f1_opt 34.38
+[eval] recall_opt 70.97
+[eval] auc_opt 84.04
+[eval] accuracy_1 99.05
+[eval] precision_1 92.86
+[eval] f1_1 34.21
+[eval] recall_1 20.97
+[eval] auc_1 60.47
+[eval] n_data_in_strip 648
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 9/99 step-time 813.63s average total loss 0.00788
+[eval] total_loss 0.01115
+[eval] cost_sensitive_loss 0.97360
+[eval] accuracy_0 99.01
+[eval] precision_0 58.93
+[eval] f1_0 55.93
+[eval] recall_0 53.23
+[eval] auc_0 76.39
+[eval] accuracy_opt 99.01
+[eval] precision_opt 58.93
+[eval] f1_opt 55.93
+[eval] recall_opt 53.23
+[eval] auc_opt 76.39
+[eval] accuracy_1 99.10
+[eval] precision_1 94.12
+[eval] f1_1 40.51
+[eval] recall_1 25.81
+[eval] auc_1 62.89
+[eval] n_data_in_strip 439
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 10/99 step-time 815.93s average total loss 0.00712
+[eval] total_loss 0.00930
+[eval] cost_sensitive_loss 0.97455
+[eval] accuracy_0 99.07
+[eval] precision_0 60.66
+[eval] f1_0 60.16
+[eval] recall_0 59.68
+[eval] auc_0 79.61
+[eval] accuracy_opt 99.07
+[eval] precision_opt 60.66
+[eval] f1_opt 60.16
+[eval] recall_opt 59.68
+[eval] auc_opt 79.61
+[eval] accuracy_1 99.18
+[eval] precision_1 100.00
+[eval] f1_1 46.91
+[eval] recall_1 30.65
+[eval] auc_1 65.32
+[eval] n_data_in_strip 400
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 11/99 step-time 814.19s average total loss 0.00692
+[eval] total_loss 0.01056
+[eval] cost_sensitive_loss 0.82515
+[eval] accuracy_0 97.88
+[eval] precision_0 31.58
+[eval] f1_0 43.08
+[eval] recall_0 67.74
+[eval] auc_0 82.99
+[eval] accuracy_opt 98.21
+[eval] precision_opt 36.21
+[eval] f1_opt 47.19
+[eval] recall_opt 67.74
+[eval] auc_opt 83.16
+[eval] accuracy_1 99.28
+[eval] precision_1 87.50
+[eval] f1_1 59.57
+[eval] recall_1 45.16
+[eval] auc_1 72.54
+[eval] n_data_in_strip 450
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 12/99 step-time 815.59s average total loss 0.00640
+[eval] total_loss 0.01184
+[eval] cost_sensitive_loss 0.95109
+[eval] accuracy_0 96.70
+[eval] precision_0 21.83
+[eval] f1_0 33.20
+[eval] recall_0 69.35
+[eval] auc_0 83.19
+[eval] accuracy_opt 96.82
+[eval] precision_opt 22.51
+[eval] f1_opt 33.99
+[eval] recall_opt 69.35
+[eval] auc_opt 83.25
+[eval] accuracy_1 99.39
+[eval] precision_1 94.12
+[eval] f1_1 66.67
+[eval] recall_1 51.61
+[eval] auc_1 75.79
+[eval] n_data_in_strip 483
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 13/99 step-time 820.60s average total loss 0.00530
+[eval] total_loss 0.00867
+[eval] cost_sensitive_loss 0.80676
+[eval] accuracy_0 98.95
+[eval] precision_0 54.55
+[eval] f1_0 60.43
+[eval] recall_0 67.74
+[eval] auc_0 83.53
+[eval] accuracy_opt 99.07
+[eval] precision_opt 59.15
+[eval] f1_opt 63.16
+[eval] recall_opt 67.74
+[eval] auc_opt 83.59
+[eval] accuracy_1 99.26
+[eval] precision_1 92.59
+[eval] f1_1 56.18
+[eval] recall_1 40.32
+[eval] auc_1 70.14
+[eval] n_data_in_strip 310
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 14/99 step-time 814.69s average total loss 0.00483
+[eval] total_loss 0.00903
+[eval] cost_sensitive_loss 0.91713
+[eval] accuracy_0 99.18
+[eval] precision_0 66.10
+[eval] f1_0 64.46
+[eval] recall_0 62.90
+[eval] auc_0 81.26
+[eval] accuracy_opt 99.20
+[eval] precision_opt 67.24
+[eval] f1_opt 65.00
+[eval] recall_opt 62.90
+[eval] auc_opt 81.27
+[eval] accuracy_1 99.31
+[eval] precision_1 96.43
+[eval] f1_1 60.00
+[eval] recall_1 43.55
+[eval] auc_1 71.76
+[eval] n_data_in_strip 273
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 15/99 step-time 814.46s average total loss 0.00658
+[eval] total_loss 0.01065
+[eval] cost_sensitive_loss 0.99734
+[eval] accuracy_0 97.28
+[eval] precision_0 25.75
+[eval] f1_0 37.55
+[eval] recall_0 69.35
+[eval] auc_0 83.48
+[eval] accuracy_opt 97.28
+[eval] precision_opt 25.75
+[eval] f1_opt 37.55
+[eval] recall_opt 69.35
+[eval] auc_opt 83.48
+[eval] accuracy_1 99.45
+[eval] precision_1 94.59
+[eval] f1_1 70.71
+[eval] recall_1 56.45
+[eval] auc_1 78.21
+[eval] n_data_in_strip 489
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 16/99 step-time 820.75s average total loss 0.00448
+[eval] total_loss 0.00844
+[eval] cost_sensitive_loss 0.89634
+[eval] accuracy_0 99.31
+[eval] precision_0 74.07
+[eval] f1_0 68.97
+[eval] recall_0 64.52
+[eval] auc_0 82.12
+[eval] accuracy_opt 99.31
+[eval] precision_opt 74.07
+[eval] f1_opt 68.97
+[eval] recall_opt 64.52
+[eval] auc_opt 82.12
+[eval] accuracy_1 99.45
+[eval] precision_1 100.00
+[eval] f1_1 69.47
+[eval] recall_1 53.23
+[eval] auc_1 76.61
+[eval] n_data_in_strip 241
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 17/99 step-time 818.85s average total loss 0.00409
+[eval] total_loss 0.00879
+[eval] cost_sensitive_loss 0.68902
+[eval] accuracy_0 99.09
+[eval] precision_0 60.29
+[eval] f1_0 63.08
+[eval] recall_0 66.13
+[eval] auc_0 82.80
+[eval] accuracy_opt 99.20
+[eval] precision_opt 66.13
+[eval] f1_opt 66.13
+[eval] recall_opt 66.13
+[eval] auc_opt 82.86
+[eval] accuracy_1 99.39
+[eval] precision_1 94.12
+[eval] f1_1 66.67
+[eval] recall_1 51.61
+[eval] auc_1 75.79
+[eval] n_data_in_strip 244
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 18/99 step-time 817.67s average total loss 0.00366
+[eval] total_loss 0.00834
+[eval] cost_sensitive_loss 0.70803
+[eval] accuracy_0 99.35
+[eval] precision_0 75.00
+[eval] f1_0 71.19
+[eval] recall_0 67.74
+[eval] auc_0 83.74
+[eval] accuracy_opt 99.37
+[eval] precision_opt 76.36
+[eval] f1_opt 71.79
+[eval] recall_opt 67.74
+[eval] auc_opt 83.75
+[eval] accuracy_1 99.43
+[eval] precision_1 100.00
+[eval] f1_1 68.09
+[eval] recall_1 51.61
+[eval] auc_1 75.81
+[eval] n_data_in_strip 214
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 19/99 step-time 814.80s average total loss 0.00380
+[eval] total_loss 0.00859
+[eval] cost_sensitive_loss 0.92857
+[eval] accuracy_0 99.41
+[eval] precision_0 79.25
+[eval] f1_0 73.04
+[eval] recall_0 67.74
+[eval] auc_0 83.76
+[eval] accuracy_opt 99.41
+[eval] precision_opt 79.25
+[eval] f1_opt 73.04
+[eval] recall_opt 67.74
+[eval] auc_opt 83.76
+[eval] accuracy_1 99.45
+[eval] precision_1 97.14
+[eval] f1_1 70.10
+[eval] recall_1 54.84
+[eval] auc_1 77.41
+[eval] n_data_in_strip 226
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 20/99 step-time 816.25s average total loss 0.00354
+[eval] total_loss 0.00797
+[eval] cost_sensitive_loss 0.74820
+[eval] accuracy_0 99.12
+[eval] precision_0 62.12
+[eval] f1_0 64.06
+[eval] recall_0 66.13
+[eval] auc_0 82.82
+[eval] accuracy_opt 99.22
+[eval] precision_opt 67.21
+[eval] f1_opt 66.67
+[eval] recall_opt 66.13
+[eval] auc_opt 82.87
+[eval] accuracy_1 99.33
+[eval] precision_1 93.55
+[eval] f1_1 62.37
+[eval] recall_1 46.77
+[eval] auc_1 73.37
+[eval] n_data_in_strip 213
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 21/99 step-time 819.71s average total loss 0.00317
+[eval] total_loss 0.00884
+[eval] cost_sensitive_loss 0.99206
+[eval] accuracy_0 99.35
+[eval] precision_0 75.00
+[eval] f1_0 71.19
+[eval] recall_0 67.74
+[eval] auc_0 83.74
+[eval] accuracy_opt 99.35
+[eval] precision_opt 75.00
+[eval] f1_opt 71.19
+[eval] recall_opt 67.74
+[eval] auc_opt 83.74
+[eval] accuracy_1 99.35
+[eval] precision_1 96.67
+[eval] f1_1 63.04
+[eval] recall_1 46.77
+[eval] auc_1 73.38
+[eval] n_data_in_strip 206
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 22/99 step-time 821.66s average total loss 0.00334
+[eval] total_loss 0.00827
+[eval] cost_sensitive_loss 0.87402
+[eval] accuracy_0 99.41
+[eval] precision_0 78.18
+[eval] f1_0 73.50
+[eval] recall_0 69.35
+[eval] auc_0 84.56
+[eval] accuracy_opt 99.43
+[eval] precision_opt 79.63
+[eval] f1_opt 74.14
+[eval] recall_opt 69.35
+[eval] auc_opt 84.57
+[eval] accuracy_1 99.49
+[eval] precision_1 97.30
+[eval] f1_1 72.73
+[eval] recall_1 58.06
+[eval] auc_1 79.02
+[eval] n_data_in_strip 213
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 23/99 step-time 815.73s average total loss 0.00309
+[eval] total_loss 0.00793
+[eval] cost_sensitive_loss 1.97329
+[eval] accuracy_0 98.97
+[eval] precision_0 54.65
+[eval] f1_0 63.51
+[eval] recall_0 75.81
+[eval] auc_0 87.53
+[eval] accuracy_opt 98.99
+[eval] precision_opt 55.29
+[eval] f1_opt 63.95
+[eval] recall_opt 75.81
+[eval] auc_opt 87.54
+[eval] accuracy_1 99.50
+[eval] precision_1 92.86
+[eval] f1_1 75.00
+[eval] recall_1 62.90
+[eval] auc_1 81.42
+[eval] n_data_in_strip 227
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 24/99 step-time 816.05s average total loss 0.00262
+[eval] total_loss 0.00782
+[eval] cost_sensitive_loss 0.94118
+[eval] accuracy_0 99.24
+[eval] precision_0 65.28
+[eval] f1_0 70.15
+[eval] recall_0 75.81
+[eval] auc_0 87.66
+[eval] accuracy_opt 99.28
+[eval] precision_opt 67.14
+[eval] f1_opt 71.21
+[eval] recall_opt 75.81
+[eval] auc_opt 87.68
+[eval] accuracy_1 99.52
+[eval] precision_1 97.44
+[eval] f1_1 75.25
+[eval] recall_1 61.29
+[eval] auc_1 80.64
+[eval] n_data_in_strip 195
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 25/99 step-time 814.29s average total loss 0.00259
+[eval] total_loss 0.00817
+[eval] cost_sensitive_loss 0.97087
+[eval] accuracy_0 99.49
+[eval] precision_0 80.70
+[eval] f1_0 77.31
+[eval] recall_0 74.19
+[eval] auc_0 86.99
+[eval] accuracy_opt 99.49
+[eval] precision_opt 80.70
+[eval] f1_opt 77.31
+[eval] recall_opt 74.19
+[eval] auc_opt 86.99
+[eval] accuracy_1 99.45
+[eval] precision_1 100.00
+[eval] f1_1 69.47
+[eval] recall_1 53.23
+[eval] auc_1 76.61
+[eval] n_data_in_strip 183
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 26/99 step-time 791.19s average total loss 0.00219
+[eval] total_loss 0.00739
+[eval] cost_sensitive_loss 0.72619
+[eval] accuracy_0 99.43
+[eval] precision_0 75.81
+[eval] f1_0 75.81
+[eval] recall_0 75.81
+[eval] auc_0 87.76
+[eval] accuracy_opt 99.50
+[eval] precision_opt 81.03
+[eval] f1_opt 78.33
+[eval] recall_opt 75.81
+[eval] auc_opt 87.80
+[eval] accuracy_1 99.33
+[eval] precision_1 100.00
+[eval] f1_1 60.67
+[eval] recall_1 43.55
+[eval] auc_1 71.77
+[eval] n_data_in_strip 161
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 27/99 step-time 787.80s average total loss 0.00228
+[eval] total_loss 0.00746
+[eval] cost_sensitive_loss 0.95238
+[eval] accuracy_0 99.14
+[eval] precision_0 60.76
+[eval] f1_0 68.09
+[eval] recall_0 77.42
+[eval] auc_0 88.41
+[eval] accuracy_opt 99.16
+[eval] precision_opt 61.54
+[eval] f1_opt 68.57
+[eval] recall_opt 77.42
+[eval] auc_opt 88.42
+[eval] accuracy_1 99.50
+[eval] precision_1 97.37
+[eval] f1_1 74.00
+[eval] recall_1 59.68
+[eval] auc_1 79.83
+[eval] n_data_in_strip 184
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 28/99 step-time 780.74s average total loss 0.00221
+[eval] total_loss 0.00747
+[eval] cost_sensitive_loss 0.93939
+[eval] accuracy_0 99.31
+[eval] precision_0 69.12
+[eval] f1_0 72.31
+[eval] recall_0 75.81
+[eval] auc_0 87.70
+[eval] accuracy_opt 99.35
+[eval] precision_opt 71.21
+[eval] f1_opt 73.44
+[eval] recall_opt 75.81
+[eval] auc_opt 87.72
+[eval] accuracy_1 99.49
+[eval] precision_1 100.00
+[eval] f1_1 72.16
+[eval] recall_1 56.45
+[eval] auc_1 78.23
+[eval] n_data_in_strip 177
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 29/99 step-time 796.75s average total loss 0.00210
+[eval] total_loss 0.00709
+[eval] cost_sensitive_loss 0.67568
+[eval] accuracy_0 99.56
+[eval] precision_0 88.24
+[eval] f1_0 79.65
+[eval] recall_0 72.58
+[eval] auc_0 86.23
+[eval] accuracy_opt 99.56
+[eval] precision_opt 88.24
+[eval] f1_opt 79.65
+[eval] recall_opt 72.58
+[eval] auc_opt 86.23
+[eval] accuracy_1 99.43
+[eval] precision_1 100.00
+[eval] f1_1 68.09
+[eval] recall_1 51.61
+[eval] auc_1 75.81
+[eval] n_data_in_strip 148
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 30/99 step-time 787.07s average total loss 0.00215
+[eval] total_loss 0.00608
+[eval] cost_sensitive_loss 0.95062
+[eval] accuracy_0 99.37
+[eval] precision_0 71.64
+[eval] f1_0 74.42
+[eval] recall_0 77.42
+[eval] auc_0 88.53
+[eval] accuracy_opt 99.39
+[eval] precision_opt 72.73
+[eval] f1_opt 75.00
+[eval] recall_opt 77.42
+[eval] auc_opt 88.54
+[eval] accuracy_1 99.52
+[eval] precision_1 100.00
+[eval] f1_1 74.75
+[eval] recall_1 59.68
+[eval] auc_1 79.84
+[eval] n_data_in_strip 148
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 31/99 step-time 794.34s average total loss 0.00188
+[eval] total_loss 0.00691
+[eval] cost_sensitive_loss 0.84444
+[eval] accuracy_0 99.20
+[eval] precision_0 62.82
+[eval] f1_0 70.00
+[eval] recall_0 79.03
+[eval] auc_0 89.24
+[eval] accuracy_opt 99.26
+[eval] precision_opt 65.33
+[eval] f1_opt 71.53
+[eval] recall_opt 79.03
+[eval] auc_opt 89.27
+[eval] accuracy_1 99.47
+[eval] precision_1 97.22
+[eval] f1_1 71.43
+[eval] recall_1 56.45
+[eval] auc_1 78.22
+[eval] n_data_in_strip 157
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 32/99 step-time 787.81s average total loss 0.00176
+[eval] total_loss 0.00708
+[eval] cost_sensitive_loss 0.74699
+[eval] accuracy_0 99.22
+[eval] precision_0 64.00
+[eval] f1_0 70.07
+[eval] recall_0 77.42
+[eval] auc_0 88.45
+[eval] accuracy_opt 99.33
+[eval] precision_opt 69.57
+[eval] f1_opt 73.28
+[eval] recall_opt 77.42
+[eval] auc_opt 88.51
+[eval] accuracy_1 99.52
+[eval] precision_1 97.44
+[eval] f1_1 75.25
+[eval] recall_1 61.29
+[eval] auc_1 80.64
+[eval] n_data_in_strip 143
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 33/99 step-time 782.09s average total loss 0.00178
+[eval] total_loss 0.00664
+[eval] cost_sensitive_loss 0.92500
+[eval] accuracy_0 99.18
+[eval] precision_0 62.67
+[eval] f1_0 68.61
+[eval] recall_0 75.81
+[eval] auc_0 87.63
+[eval] accuracy_opt 99.24
+[eval] precision_opt 65.28
+[eval] f1_opt 70.15
+[eval] recall_opt 75.81
+[eval] auc_opt 87.66
+[eval] accuracy_1 99.56
+[eval] precision_1 97.56
+[eval] f1_1 77.67
+[eval] recall_1 64.52
+[eval] auc_1 82.25
+[eval] n_data_in_strip 142
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 34/99 step-time 780.19s average total loss 0.00156
+[eval] total_loss 0.00620
+[eval] cost_sensitive_loss 0.82857
+[eval] accuracy_0 99.35
+[eval] precision_0 68.92
+[eval] f1_0 75.00
+[eval] recall_0 82.26
+[eval] auc_0 90.91
+[eval] accuracy_opt 99.41
+[eval] precision_opt 71.83
+[eval] f1_opt 76.69
+[eval] recall_opt 82.26
+[eval] auc_opt 90.94
+[eval] accuracy_1 99.50
+[eval] precision_1 100.00
+[eval] f1_1 73.47
+[eval] recall_1 58.06
+[eval] auc_1 79.03
+[eval] n_data_in_strip 132
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 35/99 step-time 788.12s average total loss 0.00174
+[eval] total_loss 0.00657
+[eval] cost_sensitive_loss 0.98684
+[eval] accuracy_0 99.29
+[eval] precision_0 66.67
+[eval] f1_0 72.99
+[eval] recall_0 80.65
+[eval] auc_0 90.08
+[eval] accuracy_opt 99.29
+[eval] precision_opt 66.67
+[eval] f1_opt 72.99
+[eval] recall_opt 80.65
+[eval] auc_opt 90.08
+[eval] accuracy_1 99.45
+[eval] precision_1 100.00
+[eval] f1_1 69.47
+[eval] recall_1 53.23
+[eval] auc_1 76.61
+[eval] n_data_in_strip 143
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 36/99 step-time 791.86s average total loss 0.00163
+[eval] total_loss 0.00771
+[eval] cost_sensitive_loss 0.84146
+[eval] accuracy_0 99.05
+[eval] precision_0 57.32
+[eval] f1_0 65.28
+[eval] recall_0 75.81
+[eval] auc_0 87.57
+[eval] accuracy_opt 99.10
+[eval] precision_opt 59.49
+[eval] f1_opt 66.67
+[eval] recall_opt 75.81
+[eval] auc_opt 87.59
+[eval] accuracy_1 99.56
+[eval] precision_1 97.56
+[eval] f1_1 77.67
+[eval] recall_1 64.52
+[eval] auc_1 82.25
+[eval] n_data_in_strip 133
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 37/99 step-time 782.79s average total loss 0.00163
+[eval] total_loss 0.00678
+[eval] cost_sensitive_loss 0.47500
+[eval] accuracy_0 99.20
+[eval] precision_0 63.16
+[eval] f1_0 69.57
+[eval] recall_0 77.42
+[eval] auc_0 88.44
+[eval] accuracy_opt 99.39
+[eval] precision_opt 72.73
+[eval] f1_opt 75.00
+[eval] recall_opt 77.42
+[eval] auc_opt 88.54
+[eval] accuracy_1 99.49
+[eval] precision_1 100.00
+[eval] f1_1 72.16
+[eval] recall_1 56.45
+[eval] auc_1 78.23
+[eval] n_data_in_strip 142
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 38/99 step-time 780.59s average total loss 0.00183
+[eval] total_loss 0.00584
+[eval] cost_sensitive_loss 0.93421
+[eval] accuracy_0 99.45
+[eval] precision_0 74.63
+[eval] f1_0 77.52
+[eval] recall_0 80.65
+[eval] auc_0 90.16
+[eval] accuracy_opt 99.49
+[eval] precision_opt 76.92
+[eval] f1_opt 78.74
+[eval] recall_opt 80.65
+[eval] auc_opt 90.18
+[eval] accuracy_1 99.52
+[eval] precision_1 100.00
+[eval] f1_1 74.75
+[eval] recall_1 59.68
+[eval] auc_1 79.84
+[eval] n_data_in_strip 140
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 39/99 step-time 783.05s average total loss 0.00175
+[eval] total_loss 0.00789
+[eval] cost_sensitive_loss 0.97101
+[eval] accuracy_0 99.29
+[eval] precision_0 68.66
+[eval] f1_0 71.32
+[eval] recall_0 74.19
+[eval] auc_0 86.89
+[eval] accuracy_opt 99.29
+[eval] precision_opt 68.66
+[eval] f1_opt 71.32
+[eval] recall_opt 74.19
+[eval] auc_opt 86.89
+[eval] accuracy_1 99.41
+[eval] precision_1 94.29
+[eval] f1_1 68.04
+[eval] recall_1 53.23
+[eval] auc_1 76.59
+[eval] n_data_in_strip 134
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 40/99 step-time 778.34s average total loss 0.00152
+[eval] total_loss 0.00674
+[eval] cost_sensitive_loss 0.82456
+[eval] accuracy_0 99.45
+[eval] precision_0 77.05
+[eval] f1_0 76.42
+[eval] recall_0 75.81
+[eval] auc_0 87.77
+[eval] accuracy_opt 99.45
+[eval] precision_opt 77.05
+[eval] f1_opt 76.42
+[eval] recall_opt 75.81
+[eval] auc_opt 87.77
+[eval] accuracy_1 99.37
+[eval] precision_1 100.00
+[eval] f1_1 63.74
+[eval] recall_1 46.77
+[eval] auc_1 73.39
+[eval] n_data_in_strip 118
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 41/99 step-time 782.30s average total loss 0.00141
+[eval] total_loss 0.00701
+[eval] cost_sensitive_loss 0.98246
+[eval] accuracy_0 99.39
+[eval] precision_0 72.06
+[eval] f1_0 75.38
+[eval] recall_0 79.03
+[eval] auc_0 89.33
+[eval] accuracy_opt 99.39
+[eval] precision_opt 72.06
+[eval] f1_opt 75.38
+[eval] recall_opt 79.03
+[eval] auc_opt 89.33
+[eval] accuracy_1 99.47
+[eval] precision_1 100.00
+[eval] f1_1 70.83
+[eval] recall_1 54.84
+[eval] auc_1 77.42
+[eval] n_data_in_strip 115
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 42/99 step-time 785.25s average total loss 0.00147
+[eval] total_loss 0.00659
+[eval] cost_sensitive_loss 0.38806
+[eval] accuracy_0 99.33
+[eval] precision_0 69.01
+[eval] f1_0 73.68
+[eval] recall_0 79.03
+[eval] auc_0 89.30
+[eval] accuracy_opt 99.49
+[eval] precision_opt 77.78
+[eval] f1_opt 78.40
+[eval] recall_opt 79.03
+[eval] auc_opt 89.38
+[eval] accuracy_1 99.60
+[eval] precision_1 100.00
+[eval] f1_1 79.61
+[eval] recall_1 66.13
+[eval] auc_1 83.06
+[eval] n_data_in_strip 120
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 43/99 step-time 781.25s average total loss 0.00144
+[eval] total_loss 0.00680
+[eval] cost_sensitive_loss 0.71875
+[eval] accuracy_0 99.31
+[eval] precision_0 68.06
+[eval] f1_0 73.13
+[eval] recall_0 79.03
+[eval] auc_0 89.29
+[eval] accuracy_opt 99.39
+[eval] precision_opt 72.06
+[eval] f1_opt 75.38
+[eval] recall_opt 79.03
+[eval] auc_opt 89.33
+[eval] accuracy_1 99.50
+[eval] precision_1 97.37
+[eval] f1_1 74.00
+[eval] recall_1 59.68
+[eval] auc_1 79.83
+[eval] n_data_in_strip 117
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 44/99 step-time 787.83s average total loss 0.00144
+[eval] total_loss 0.00673
+[eval] cost_sensitive_loss 0.48101
+[eval] accuracy_0 99.07
+[eval] precision_0 57.30
+[eval] f1_0 67.55
+[eval] recall_0 82.26
+[eval] auc_0 90.76
+[eval] accuracy_opt 99.39
+[eval] precision_opt 70.83
+[eval] f1_opt 76.12
+[eval] recall_opt 82.26
+[eval] auc_opt 90.93
+[eval] accuracy_1 99.52
+[eval] precision_1 100.00
+[eval] f1_1 74.75
+[eval] recall_1 59.68
+[eval] auc_1 79.84
+[eval] n_data_in_strip 132
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 45/99 step-time 783.13s average total loss 0.00130
+[eval] total_loss 0.00674
+[eval] cost_sensitive_loss 0.36538
+[eval] accuracy_0 99.43
+[eval] precision_0 74.24
+[eval] f1_0 76.56
+[eval] recall_0 79.03
+[eval] auc_0 89.35
+[eval] accuracy_opt 99.50
+[eval] precision_opt 79.03
+[eval] f1_opt 79.03
+[eval] recall_opt 79.03
+[eval] auc_opt 89.39
+[eval] accuracy_1 99.52
+[eval] precision_1 95.12
+[eval] f1_1 75.73
+[eval] recall_1 62.90
+[eval] auc_1 81.43
+[eval] n_data_in_strip 99
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 46/99 step-time 782.69s average total loss 0.00132
+[eval] total_loss 0.00666
+[eval] cost_sensitive_loss 0.94340
+[eval] accuracy_0 99.45
+[eval] precision_0 76.19
+[eval] f1_0 76.80
+[eval] recall_0 77.42
+[eval] auc_0 88.57
+[eval] accuracy_opt 99.45
+[eval] precision_opt 76.19
+[eval] f1_opt 76.80
+[eval] recall_opt 77.42
+[eval] auc_opt 88.57
+[eval] accuracy_1 99.47
+[eval] precision_1 100.00
+[eval] f1_1 70.83
+[eval] recall_1 54.84
+[eval] auc_1 77.42
+[eval] n_data_in_strip 101
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 47/99 step-time 785.03s average total loss 0.00149
+[eval] total_loss 0.00728
+[eval] cost_sensitive_loss 0.52273
+[eval] accuracy_0 98.91
+[eval] precision_0 52.58
+[eval] f1_0 64.15
+[eval] recall_0 82.26
+[eval] auc_0 90.69
+[eval] accuracy_opt 99.31
+[eval] precision_opt 67.11
+[eval] f1_opt 73.91
+[eval] recall_opt 82.26
+[eval] auc_opt 90.89
+[eval] accuracy_1 99.43
+[eval] precision_1 97.06
+[eval] f1_1 68.75
+[eval] recall_1 53.23
+[eval] auc_1 76.60
+[eval] n_data_in_strip 145
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 48/99 step-time 783.93s average total loss 0.00149
+[eval] total_loss 0.00741
+[eval] cost_sensitive_loss 0.32051
+[eval] accuracy_0 99.12
+[eval] precision_0 60.26
+[eval] f1_0 67.14
+[eval] recall_0 75.81
+[eval] auc_0 87.60
+[eval] accuracy_opt 99.47
+[eval] precision_opt 78.33
+[eval] f1_opt 77.05
+[eval] recall_opt 75.81
+[eval] auc_opt 87.78
+[eval] accuracy_1 99.49
+[eval] precision_1 100.00
+[eval] f1_1 72.16
+[eval] recall_1 56.45
+[eval] auc_1 78.23
+[eval] n_data_in_strip 127
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 49/99 step-time 782.46s average total loss 0.00157
+[eval] total_loss 0.00583
+[eval] cost_sensitive_loss 0.50000
+[eval] accuracy_0 99.22
+[eval] precision_0 63.29
+[eval] f1_0 70.92
+[eval] recall_0 80.65
+[eval] auc_0 90.04
+[eval] accuracy_opt 99.49
+[eval] precision_opt 76.92
+[eval] f1_opt 78.74
+[eval] recall_opt 80.65
+[eval] auc_opt 90.18
+[eval] accuracy_1 99.47
+[eval] precision_1 100.00
+[eval] f1_1 70.83
+[eval] recall_1 54.84
+[eval] auc_1 77.42
+[eval] n_data_in_strip 132
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 50/99 step-time 783.77s average total loss 0.00127
+[eval] total_loss 0.00663
+[eval] cost_sensitive_loss 0.20408
+[eval] accuracy_0 99.41
+[eval] precision_0 76.27
+[eval] f1_0 74.38
+[eval] recall_0 72.58
+[eval] auc_0 86.16
+[eval] accuracy_opt 99.58
+[eval] precision_opt 90.00
+[eval] f1_opt 80.36
+[eval] recall_opt 72.58
+[eval] auc_opt 86.24
+[eval] accuracy_1 99.52
+[eval] precision_1 100.00
+[eval] f1_1 74.75
+[eval] recall_1 59.68
+[eval] auc_1 79.84
+[eval] n_data_in_strip 94
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 51/99 step-time 781.57s average total loss 0.00123
+[eval] total_loss 0.00609
+[eval] cost_sensitive_loss 0.75926
+[eval] accuracy_0 99.35
+[eval] precision_0 69.44
+[eval] f1_0 74.63
+[eval] recall_0 80.65
+[eval] auc_0 90.11
+[eval] accuracy_opt 99.43
+[eval] precision_opt 73.53
+[eval] f1_opt 76.92
+[eval] recall_opt 80.65
+[eval] auc_opt 90.15
+[eval] accuracy_1 99.43
+[eval] precision_1 100.00
+[eval] f1_1 68.09
+[eval] recall_1 51.61
+[eval] auc_1 75.81
+[eval] n_data_in_strip 101
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 52/99 step-time 781.16s average total loss 0.00127
+[eval] total_loss 0.00609
+[eval] cost_sensitive_loss 0.79452
+[eval] accuracy_0 99.20
+[eval] precision_0 61.63
+[eval] f1_0 71.62
+[eval] recall_0 85.48
+[eval] auc_0 92.42
+[eval] accuracy_opt 99.37
+[eval] precision_opt 68.83
+[eval] f1_opt 76.26
+[eval] recall_opt 85.48
+[eval] auc_opt 92.51
+[eval] accuracy_1 99.56
+[eval] precision_1 100.00
+[eval] f1_1 77.23
+[eval] recall_1 62.90
+[eval] auc_1 81.45
+[eval] n_data_in_strip 123
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 53/99 step-time 782.78s average total loss 0.00116
+[eval] total_loss 0.00708
+[eval] cost_sensitive_loss 0.42857
+[eval] accuracy_0 99.43
+[eval] precision_0 77.59
+[eval] f1_0 75.00
+[eval] recall_0 72.58
+[eval] auc_0 86.16
+[eval] accuracy_opt 99.58
+[eval] precision_opt 90.00
+[eval] f1_opt 80.36
+[eval] recall_opt 72.58
+[eval] auc_opt 86.24
+[eval] accuracy_1 99.24
+[eval] precision_1 100.00
+[eval] f1_1 52.38
+[eval] recall_1 35.48
+[eval] auc_1 67.74
+[eval] n_data_in_strip 90
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 54/99 step-time 780.70s average total loss 0.00144
+[eval] total_loss 0.00761
+[eval] cost_sensitive_loss 0.89091
+[eval] accuracy_0 99.41
+[eval] precision_0 78.18
+[eval] f1_0 73.50
+[eval] recall_0 69.35
+[eval] auc_0 84.56
+[eval] accuracy_opt 99.43
+[eval] precision_opt 79.63
+[eval] f1_opt 74.14
+[eval] recall_opt 69.35
+[eval] auc_opt 84.57
+[eval] accuracy_1 99.39
+[eval] precision_1 100.00
+[eval] f1_1 65.22
+[eval] recall_1 48.39
+[eval] auc_1 74.19
+[eval] n_data_in_strip 108
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 55/99 step-time 793.02s average total loss 0.00142
+[eval] total_loss 0.00714
+[eval] cost_sensitive_loss 0.90476
+[eval] accuracy_0 99.35
+[eval] precision_0 70.00
+[eval] f1_0 74.24
+[eval] recall_0 79.03
+[eval] auc_0 89.31
+[eval] accuracy_opt 99.35
+[eval] precision_opt 70.00
+[eval] f1_opt 74.24
+[eval] recall_opt 79.03
+[eval] auc_opt 89.31
+[eval] accuracy_1 99.41
+[eval] precision_1 100.00
+[eval] f1_1 66.67
+[eval] recall_1 50.00
+[eval] auc_1 75.00
+[eval] n_data_in_strip 116
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 56/99 step-time 781.21s average total loss 0.00140
+[eval] total_loss 0.00686
+[eval] cost_sensitive_loss 0.80882
+[eval] accuracy_0 99.18
+[eval] precision_0 62.67
+[eval] f1_0 68.61
+[eval] recall_0 75.81
+[eval] auc_0 87.63
+[eval] accuracy_opt 99.26
+[eval] precision_opt 66.20
+[eval] f1_opt 70.68
+[eval] recall_opt 75.81
+[eval] auc_opt 87.67
+[eval] accuracy_1 99.47
+[eval] precision_1 100.00
+[eval] f1_1 70.83
+[eval] recall_1 54.84
+[eval] auc_1 77.42
+[eval] n_data_in_strip 118
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 57/99 step-time 782.66s average total loss 0.00109
+[eval] total_loss 0.00637
+[eval] cost_sensitive_loss 0.46939
+[eval] accuracy_0 99.31
+[eval] precision_0 68.57
+[eval] f1_0 72.73
+[eval] recall_0 77.42
+[eval] auc_0 88.50
+[eval] accuracy_opt 99.50
+[eval] precision_opt 80.00
+[eval] f1_opt 78.69
+[eval] recall_opt 77.42
+[eval] auc_opt 88.59
+[eval] accuracy_1 99.41
+[eval] precision_1 100.00
+[eval] f1_1 66.67
+[eval] recall_1 50.00
+[eval] auc_1 75.00
+[eval] n_data_in_strip 94
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 58/99 step-time 784.63s average total loss 0.00115
+[eval] total_loss 0.00665
+[eval] cost_sensitive_loss 0.81250
+[eval] accuracy_0 99.35
+[eval] precision_0 73.33
+[eval] f1_0 72.13
+[eval] recall_0 70.97
+[eval] auc_0 85.33
+[eval] accuracy_opt 99.35
+[eval] precision_opt 73.33
+[eval] f1_opt 72.13
+[eval] recall_opt 70.97
+[eval] auc_opt 85.33
+[eval] accuracy_1 99.45
+[eval] precision_1 100.00
+[eval] f1_1 69.47
+[eval] recall_1 53.23
+[eval] auc_1 76.61
+[eval] n_data_in_strip 90
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+
+global step 59/99 step-time 782.94s average total loss 0.00128
+[eval] total_loss 0.00763
+[eval] cost_sensitive_loss 0.58929
+[eval] accuracy_0 99.35
+[eval] precision_0 72.58
+[eval] f1_0 72.58
+[eval] recall_0 72.58
+[eval] auc_0 86.13
+[eval] accuracy_opt 99.43
+[eval] precision_opt 77.59
+[eval] f1_opt 75.00
+[eval] recall_opt 72.58
+[eval] auc_opt 86.16
+[eval] accuracy_1 99.41
+[eval] precision_1 100.00
+[eval] f1_1 66.67
+[eval] recall_1 50.00
+[eval] auc_1 75.00
+[eval] n_data_in_strip 102
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 60/99 step-time 781.95s average total loss 0.00124
+[eval] total_loss 0.00677
+[eval] cost_sensitive_loss 0.67857
+[eval] accuracy_0 99.35
+[eval] precision_0 72.58
+[eval] f1_0 72.58
+[eval] recall_0 72.58
+[eval] auc_0 86.13
+[eval] accuracy_opt 99.41
+[eval] precision_opt 76.27
+[eval] f1_opt 74.38
+[eval] recall_opt 72.58
+[eval] auc_opt 86.16
+[eval] accuracy_1 99.50
+[eval] precision_1 100.00
+[eval] f1_1 73.47
+[eval] recall_1 58.06
+[eval] auc_1 79.03
+[eval] n_data_in_strip 95
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 61/99 step-time 782.17s average total loss 0.00122
+[eval] total_loss 0.00726
+[eval] cost_sensitive_loss 0.38462
+[eval] accuracy_0 99.26
+[eval] precision_0 67.69
+[eval] f1_0 69.29
+[eval] recall_0 70.97
+[eval] auc_0 85.28
+[eval] accuracy_opt 99.45
+[eval] precision_opt 80.00
+[eval] f1_opt 75.21
+[eval] recall_opt 70.97
+[eval] auc_opt 85.38
+[eval] accuracy_1 99.43
+[eval] precision_1 100.00
+[eval] f1_1 68.09
+[eval] recall_1 51.61
+[eval] auc_1 75.81
+[eval] n_data_in_strip 96
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 62/99 step-time 782.65s average total loss 0.00115
+[eval] total_loss 0.00743
+[eval] cost_sensitive_loss 0.70588
+[eval] accuracy_0 99.33
+[eval] precision_0 69.57
+[eval] f1_0 73.28
+[eval] recall_0 77.42
+[eval] auc_0 88.51
+[eval] accuracy_opt 99.41
+[eval] precision_opt 73.85
+[eval] f1_opt 75.59
+[eval] recall_opt 77.42
+[eval] auc_opt 88.55
+[eval] accuracy_1 99.49
+[eval] precision_1 94.87
+[eval] f1_1 73.27
+[eval] recall_1 59.68
+[eval] auc_1 79.82
+[eval] n_data_in_strip 93
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 63/99 step-time 781.77s average total loss 0.00152
+[eval] total_loss 0.00779
+[eval] cost_sensitive_loss 0.91892
+[eval] accuracy_0 99.14
+[eval] precision_0 60.49
+[eval] f1_0 68.53
+[eval] recall_0 79.03
+[eval] auc_0 89.21
+[eval] accuracy_opt 99.18
+[eval] precision_opt 62.03
+[eval] f1_opt 69.50
+[eval] recall_opt 79.03
+[eval] auc_opt 89.23
+[eval] accuracy_1 99.47
+[eval] precision_1 94.74
+[eval] f1_1 72.00
+[eval] recall_1 58.06
+[eval] auc_1 79.01
+[eval] n_data_in_strip 124
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 64/99 step-time 789.59s average total loss 0.00135
+[eval] total_loss 0.00607
+[eval] cost_sensitive_loss 0.41818
+[eval] accuracy_0 99.37
+[eval] precision_0 71.01
+[eval] f1_0 74.81
+[eval] recall_0 79.03
+[eval] auc_0 89.32
+[eval] accuracy_opt 99.60
+[eval] precision_opt 85.96
+[eval] f1_opt 82.35
+[eval] recall_opt 79.03
+[eval] auc_opt 89.44
+[eval] accuracy_1 99.50
+[eval] precision_1 100.00
+[eval] f1_1 73.47
+[eval] recall_1 58.06
+[eval] auc_1 79.03
+[eval] n_data_in_strip 101
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 65/99 step-time 781.84s average total loss 0.00107
+[eval] total_loss 0.00569
+[eval] cost_sensitive_loss 0.55102
+[eval] accuracy_0 99.43
+[eval] precision_0 72.22
+[eval] f1_0 77.61
+[eval] recall_0 83.87
+[eval] auc_0 91.74
+[eval] accuracy_opt 99.58
+[eval] precision_opt 81.25
+[eval] f1_opt 82.54
+[eval] recall_opt 83.87
+[eval] auc_opt 91.82
+[eval] accuracy_1 99.45
+[eval] precision_1 100.00
+[eval] f1_1 69.47
+[eval] recall_1 53.23
+[eval] auc_1 76.61
+[eval] n_data_in_strip 93
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 66/99 step-time 789.34s average total loss 0.00117
+[eval] total_loss 0.00752
+[eval] cost_sensitive_loss 0.87500
+[eval] accuracy_0 99.58
+[eval] precision_0 90.00
+[eval] f1_0 80.36
+[eval] recall_0 72.58
+[eval] auc_0 86.24
+[eval] accuracy_opt 99.58
+[eval] precision_opt 90.00
+[eval] f1_opt 80.36
+[eval] recall_opt 72.58
+[eval] auc_opt 86.24
+[eval] accuracy_1 99.45
+[eval] precision_1 100.00
+[eval] f1_1 69.47
+[eval] recall_1 53.23
+[eval] auc_1 76.61
+[eval] n_data_in_strip 83
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 67/99 step-time 781.57s average total loss 0.00109
+[eval] total_loss 0.00692
+[eval] cost_sensitive_loss 0.88889
+[eval] accuracy_0 99.52
+[eval] precision_0 83.64
+[eval] f1_0 78.63
+[eval] recall_0 74.19
+[eval] auc_0 87.01
+[eval] accuracy_opt 99.52
+[eval] precision_opt 83.64
+[eval] f1_opt 78.63
+[eval] recall_opt 74.19
+[eval] auc_opt 87.01
+[eval] accuracy_1 99.50
+[eval] precision_1 100.00
+[eval] f1_1 73.47
+[eval] recall_1 58.06
+[eval] auc_1 79.03
+[eval] n_data_in_strip 71
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 68/99 step-time 784.24s average total loss 0.00096
+[eval] total_loss 0.00601
+[eval] cost_sensitive_loss 0.50000
+[eval] accuracy_0 99.07
+[eval] precision_0 57.47
+[eval] f1_0 67.11
+[eval] recall_0 80.65
+[eval] auc_0 89.97
+[eval] accuracy_opt 99.41
+[eval] precision_opt 72.46
+[eval] f1_opt 76.34
+[eval] recall_opt 80.65
+[eval] auc_opt 90.14
+[eval] accuracy_1 99.43
+[eval] precision_1 94.44
+[eval] f1_1 69.39
+[eval] recall_1 54.84
+[eval] auc_1 77.40
+[eval] n_data_in_strip 96
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 69/99 step-time 781.32s average total loss 0.00122
+[eval] total_loss 0.00578
+[eval] cost_sensitive_loss 0.88525
+[eval] accuracy_0 99.28
+[eval] precision_0 65.00
+[eval] f1_0 73.24
+[eval] recall_0 83.87
+[eval] auc_0 91.67
+[eval] accuracy_opt 99.33
+[eval] precision_opt 67.53
+[eval] f1_opt 74.82
+[eval] recall_opt 83.87
+[eval] auc_opt 91.69
+[eval] accuracy_1 99.50
+[eval] precision_1 100.00
+[eval] f1_1 73.47
+[eval] recall_1 58.06
+[eval] auc_1 79.03
+[eval] n_data_in_strip 106
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 70/99 step-time 784.31s average total loss 0.00119
+[eval] total_loss 0.00670
+[eval] cost_sensitive_loss 0.90385
+[eval] accuracy_0 99.43
+[eval] precision_0 73.53
+[eval] f1_0 76.92
+[eval] recall_0 80.65
+[eval] auc_0 90.15
+[eval] accuracy_opt 99.47
+[eval] precision_opt 75.76
+[eval] f1_opt 78.12
+[eval] recall_opt 80.65
+[eval] auc_opt 90.17
+[eval] accuracy_1 99.54
+[eval] precision_1 100.00
+[eval] f1_1 76.00
+[eval] recall_1 61.29
+[eval] auc_1 80.65
+[eval] n_data_in_strip 94
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 71/99 step-time 782.61s average total loss 0.00105
+[eval] total_loss 0.00701
+[eval] cost_sensitive_loss 0.95122
+[eval] accuracy_0 99.45
+[eval] precision_0 78.95
+[eval] f1_0 75.63
+[eval] recall_0 72.58
+[eval] auc_0 86.17
+[eval] accuracy_opt 99.45
+[eval] precision_opt 78.95
+[eval] f1_opt 75.63
+[eval] recall_opt 72.58
+[eval] auc_opt 86.17
+[eval] accuracy_1 99.35
+[eval] precision_1 100.00
+[eval] f1_1 62.22
+[eval] recall_1 45.16
+[eval] auc_1 72.58
+[eval] n_data_in_strip 83
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 72/99 step-time 783.23s average total loss 0.00115
+[eval] total_loss 0.00892
+[eval] cost_sensitive_loss 0.51351
+[eval] accuracy_0 99.49
+[eval] precision_0 90.70
+[eval] f1_0 74.29
+[eval] recall_0 62.90
+[eval] auc_0 81.41
+[eval] accuracy_opt 99.52
+[eval] precision_opt 95.12
+[eval] f1_opt 75.73
+[eval] recall_opt 62.90
+[eval] auc_opt 81.43
+[eval] accuracy_1 99.33
+[eval] precision_1 100.00
+[eval] f1_1 60.67
+[eval] recall_1 43.55
+[eval] auc_1 71.77
+[eval] n_data_in_strip 77
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 73/99 step-time 781.85s average total loss 0.00121
+[eval] total_loss 0.00709
+[eval] cost_sensitive_loss 0.95238
+[eval] accuracy_0 99.56
+[eval] precision_0 89.80
+[eval] f1_0 79.28
+[eval] recall_0 70.97
+[eval] auc_0 85.44
+[eval] accuracy_opt 99.56
+[eval] precision_opt 89.80
+[eval] f1_opt 79.28
+[eval] recall_opt 70.97
+[eval] auc_opt 85.44
+[eval] accuracy_1 99.33
+[eval] precision_1 100.00
+[eval] f1_1 60.67
+[eval] recall_1 43.55
+[eval] auc_1 71.77
+[eval] n_data_in_strip 88
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 74/99 step-time 781.28s average total loss 0.00101
+[eval] total_loss 0.00563
+[eval] cost_sensitive_loss 0.81818
+[eval] accuracy_0 99.43
+[eval] precision_0 73.53
+[eval] f1_0 76.92
+[eval] recall_0 80.65
+[eval] auc_0 90.15
+[eval] accuracy_opt 99.49
+[eval] precision_opt 76.92
+[eval] f1_opt 78.74
+[eval] recall_opt 80.65
+[eval] auc_opt 90.18
+[eval] accuracy_1 99.52
+[eval] precision_1 100.00
+[eval] f1_1 74.75
+[eval] recall_1 59.68
+[eval] auc_1 79.84
+[eval] n_data_in_strip 84
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 75/99 step-time 781.98s average total loss 0.00113
+[eval] total_loss 0.00704
+[eval] cost_sensitive_loss 0.62162
+[eval] accuracy_0 99.52
+[eval] precision_0 84.91
+[eval] f1_0 78.26
+[eval] recall_0 72.58
+[eval] auc_0 86.21
+[eval] accuracy_opt 99.58
+[eval] precision_opt 90.00
+[eval] f1_opt 80.36
+[eval] recall_opt 72.58
+[eval] auc_opt 86.24
+[eval] accuracy_1 99.35
+[eval] precision_1 96.67
+[eval] f1_1 63.04
+[eval] recall_1 46.77
+[eval] auc_1 73.38
+[eval] n_data_in_strip 80
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 76/99 step-time 782.69s average total loss 0.00107
+[eval] total_loss 0.00550
+[eval] cost_sensitive_loss 0.84615
+[eval] accuracy_0 99.33
+[eval] precision_0 68.00
+[eval] f1_0 74.45
+[eval] recall_0 82.26
+[eval] auc_0 90.90
+[eval] accuracy_opt 99.39
+[eval] precision_opt 70.83
+[eval] f1_opt 76.12
+[eval] recall_opt 82.26
+[eval] auc_opt 90.93
+[eval] accuracy_1 99.54
+[eval] precision_1 100.00
+[eval] f1_1 76.00
+[eval] recall_1 61.29
+[eval] auc_1 80.65
+[eval] n_data_in_strip 92
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 77/99 step-time 794.67s average total loss 0.00117
+[eval] total_loss 0.00552
+[eval] cost_sensitive_loss 0.64583
+[eval] accuracy_0 99.47
+[eval] precision_0 75.76
+[eval] f1_0 78.12
+[eval] recall_0 80.65
+[eval] auc_0 90.17
+[eval] accuracy_opt 99.58
+[eval] precision_opt 83.33
+[eval] f1_opt 81.97
+[eval] recall_opt 80.65
+[eval] auc_opt 90.23
+[eval] accuracy_1 99.54
+[eval] precision_1 100.00
+[eval] f1_1 76.00
+[eval] recall_1 61.29
+[eval] auc_1 80.65
+[eval] n_data_in_strip 87
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 78/99 step-time 781.33s average total loss 0.00098
+[eval] total_loss 0.00560
+[eval] cost_sensitive_loss 0.83721
+[eval] accuracy_0 99.50
+[eval] precision_0 78.12
+[eval] f1_0 79.37
+[eval] recall_0 80.65
+[eval] auc_0 90.19
+[eval] accuracy_opt 99.52
+[eval] precision_opt 79.37
+[eval] f1_opt 80.00
+[eval] recall_opt 80.65
+[eval] auc_opt 90.20
+[eval] accuracy_1 99.49
+[eval] precision_1 100.00
+[eval] f1_1 72.16
+[eval] recall_1 56.45
+[eval] auc_1 78.23
+[eval] n_data_in_strip 79
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 79/99 step-time 783.25s average total loss 0.00119
+[eval] total_loss 0.00653
+[eval] cost_sensitive_loss 0.94595
+[eval] accuracy_0 99.58
+[eval] precision_0 88.46
+[eval] f1_0 80.70
+[eval] recall_0 74.19
+[eval] auc_0 87.04
+[eval] accuracy_opt 99.58
+[eval] precision_opt 88.46
+[eval] f1_opt 80.70
+[eval] recall_opt 74.19
+[eval] auc_opt 87.04
+[eval] accuracy_1 99.45
+[eval] precision_1 100.00
+[eval] f1_1 69.47
+[eval] recall_1 53.23
+[eval] auc_1 76.61
+[eval] n_data_in_strip 79
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 80/99 step-time 782.27s average total loss 0.00112
+[eval] total_loss 0.00530
+[eval] cost_sensitive_loss 0.90244
+[eval] accuracy_0 99.60
+[eval] precision_0 83.61
+[eval] f1_0 82.93
+[eval] recall_0 82.26
+[eval] auc_0 91.03
+[eval] accuracy_opt 99.60
+[eval] precision_opt 83.61
+[eval] f1_opt 82.93
+[eval] recall_opt 82.26
+[eval] auc_opt 91.03
+[eval] accuracy_1 99.50
+[eval] precision_1 100.00
+[eval] f1_1 73.47
+[eval] recall_1 58.06
+[eval] auc_1 79.03
+[eval] n_data_in_strip 82
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 81/99 step-time 784.11s average total loss 0.00100
+[eval] total_loss 0.00607
+[eval] cost_sensitive_loss 0.62000
+[eval] accuracy_0 99.26
+[eval] precision_0 65.75
+[eval] f1_0 71.11
+[eval] recall_0 77.42
+[eval] auc_0 88.47
+[eval] accuracy_opt 99.47
+[eval] precision_opt 77.42
+[eval] f1_opt 77.42
+[eval] recall_opt 77.42
+[eval] auc_opt 88.57
+[eval] accuracy_1 99.43
+[eval] precision_1 100.00
+[eval] f1_1 68.09
+[eval] recall_1 51.61
+[eval] auc_1 75.81
+[eval] n_data_in_strip 90
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 82/99 step-time 781.48s average total loss 0.00104
+[eval] total_loss 0.00590
+[eval] cost_sensitive_loss 0.56757
+[eval] accuracy_0 99.71
+[eval] precision_0 92.73
+[eval] f1_0 87.18
+[eval] recall_0 82.26
+[eval] auc_0 91.09
+[eval] accuracy_opt 99.75
+[eval] precision_opt 96.23
+[eval] f1_opt 89.85
+[eval] recall_opt 84.26
+[eval] auc_opt 91.11
+[eval] accuracy_1 99.47
+[eval] precision_1 100.00
+[eval] f1_1 70.83
+[eval] recall_1 54.84
+[eval] auc_1 77.42
+[eval] n_data_in_strip 77
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 83/99 step-time 783.43s average total loss 0.00116
+[eval] total_loss 0.00632
+[eval] cost_sensitive_loss 0.83333
+[eval] accuracy_0 99.66
+[eval] precision_0 90.74
+[eval] f1_0 84.48
+[eval] recall_0 79.03
+[eval] auc_0 89.47
+[eval] accuracy_opt 99.70
+[eval] precision_opt 94.23
+[eval] f1_opt 85.96
+[eval] recall_opt 79.03
+[eval] auc_opt 89.49
+[eval] accuracy_1 99.47
+[eval] precision_1 100.00
+[eval] f1_1 70.83
+[eval] recall_1 54.84
+[eval] auc_1 77.42
+[eval] n_data_in_strip 77
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 84/99 step-time 781.33s average total loss 0.00110
+[eval] total_loss 0.00605
+[eval] cost_sensitive_loss 0.72727
+[eval] accuracy_0 99.24
+[eval] precision_0 64.47
+[eval] f1_0 71.01
+[eval] recall_0 79.03
+[eval] auc_0 89.26
+[eval] accuracy_opt 99.39
+[eval] precision_opt 72.06
+[eval] f1_opt 75.38
+[eval] recall_opt 79.03
+[eval] auc_opt 89.33
+[eval] accuracy_1 99.43
+[eval] precision_1 100.00
+[eval] f1_1 68.09
+[eval] recall_1 51.61
+[eval] auc_1 75.81
+[eval] n_data_in_strip 97
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 85/99 step-time 784.32s average total loss 0.00130
+[eval] total_loss 0.00559
+[eval] cost_sensitive_loss 0.98182
+[eval] accuracy_0 99.47
+[eval] precision_0 76.56
+[eval] f1_0 77.78
+[eval] recall_0 79.03
+[eval] auc_0 89.37
+[eval] accuracy_opt 99.49
+[eval] precision_opt 77.78
+[eval] f1_opt 78.40
+[eval] recall_opt 79.03
+[eval] auc_opt 89.38
+[eval] accuracy_1 99.52
+[eval] precision_1 100.00
+[eval] f1_1 74.75
+[eval] recall_1 59.68
+[eval] auc_1 79.84
+[eval] n_data_in_strip 96
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 86/99 step-time 781.48s average total loss 0.00104
+[eval] total_loss 0.00649
+[eval] cost_sensitive_loss 0.68000
+[eval] accuracy_0 99.33
+[eval] precision_0 69.57
+[eval] f1_0 73.28
+[eval] recall_0 77.42
+[eval] auc_0 88.51
+[eval] accuracy_opt 99.41
+[eval] precision_opt 73.85
+[eval] f1_opt 75.59
+[eval] recall_opt 77.42
+[eval] auc_opt 88.55
+[eval] accuracy_1 99.52
+[eval] precision_1 97.44
+[eval] f1_1 75.25
+[eval] recall_1 61.29
+[eval] auc_1 80.64
+[eval] n_data_in_strip 86
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 87/99 step-time 785.77s average total loss 0.00101
+[eval] total_loss 0.00557
+[eval] cost_sensitive_loss 0.67500
+[eval] accuracy_0 99.52
+[eval] precision_0 77.61
+[eval] f1_0 80.62
+[eval] recall_0 83.87
+[eval] auc_0 91.79
+[eval] accuracy_opt 99.64
+[eval] precision_opt 85.25
+[eval] f1_opt 84.55
+[eval] recall_opt 83.87
+[eval] auc_opt 91.85
+[eval] accuracy_1 99.43
+[eval] precision_1 100.00
+[eval] f1_1 68.09
+[eval] recall_1 51.61
+[eval] auc_1 75.81
+[eval] n_data_in_strip 83
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 88/99 step-time 783.44s average total loss 0.00126
+[eval] total_loss 0.00599
+[eval] cost_sensitive_loss 0.87931
+[eval] accuracy_0 99.39
+[eval] precision_0 70.27
+[eval] f1_0 76.47
+[eval] recall_0 83.87
+[eval] auc_0 91.72
+[eval] accuracy_opt 99.45
+[eval] precision_opt 73.24
+[eval] f1_opt 78.20
+[eval] recall_opt 83.87
+[eval] auc_opt 91.75
+[eval] accuracy_1 99.64
+[eval] precision_1 100.00
+[eval] f1_1 81.90
+[eval] recall_1 69.35
+[eval] auc_1 84.68
+[eval] n_data_in_strip 97
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 89/99 step-time 783.10s average total loss 0.00116
+[eval] total_loss 0.00548
+[eval] cost_sensitive_loss 0.95918
+[eval] accuracy_0 99.43
+[eval] precision_0 71.62
+[eval] f1_0 77.94
+[eval] recall_0 85.48
+[eval] auc_0 92.54
+[eval] accuracy_opt 99.45
+[eval] precision_opt 72.60
+[eval] f1_opt 78.52
+[eval] recall_opt 85.48
+[eval] auc_opt 92.55
+[eval] accuracy_1 99.52
+[eval] precision_1 100.00
+[eval] f1_1 74.75
+[eval] recall_1 59.68
+[eval] auc_1 79.84
+[eval] n_data_in_strip 86
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 90/99 step-time 784.30s average total loss 0.00096
+[eval] total_loss 0.00562
+[eval] cost_sensitive_loss 0.97059
+[eval] accuracy_0 99.60
+[eval] precision_0 85.96
+[eval] f1_0 82.35
+[eval] recall_0 79.03
+[eval] auc_0 89.44
+[eval] accuracy_opt 99.60
+[eval] precision_opt 85.96
+[eval] f1_opt 82.35
+[eval] recall_opt 79.03
+[eval] auc_opt 89.44
+[eval] accuracy_1 99.52
+[eval] precision_1 100.00
+[eval] f1_1 74.75
+[eval] recall_1 59.68
+[eval] auc_1 79.84
+[eval] n_data_in_strip 67
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 91/99 step-time 787.00s average total loss 0.00100
+[eval] total_loss 0.00555
+[eval] cost_sensitive_loss 0.59649
+[eval] accuracy_0 99.24
+[eval] precision_0 63.75
+[eval] f1_0 71.83
+[eval] recall_0 82.26
+[eval] auc_0 90.85
+[eval] accuracy_opt 99.39
+[eval] precision_opt 70.83
+[eval] f1_opt 76.12
+[eval] recall_opt 82.26
+[eval] auc_opt 90.93
+[eval] accuracy_1 99.56
+[eval] precision_1 100.00
+[eval] f1_1 77.23
+[eval] recall_1 62.90
+[eval] auc_1 81.45
+[eval] n_data_in_strip 92
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 92/99 step-time 782.67s average total loss 0.00107
+[eval] total_loss 0.00597
+[eval] cost_sensitive_loss 0.65957
+[eval] accuracy_0 99.45
+[eval] precision_0 74.63
+[eval] f1_0 77.52
+[eval] recall_0 80.65
+[eval] auc_0 90.16
+[eval] accuracy_opt 99.52
+[eval] precision_opt 79.37
+[eval] f1_opt 80.00
+[eval] recall_opt 80.65
+[eval] auc_opt 90.20
+[eval] accuracy_1 99.47
+[eval] precision_1 100.00
+[eval] f1_1 70.83
+[eval] recall_1 54.84
+[eval] auc_1 77.42
+[eval] n_data_in_strip 86
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 93/99 step-time 785.76s average total loss 0.00094
+[eval] total_loss 0.00552
+[eval] cost_sensitive_loss 0.72000
+[eval] accuracy_0 99.28
+[eval] precision_0 64.63
+[eval] f1_0 73.61
+[eval] recall_0 85.48
+[eval] auc_0 92.46
+[eval] accuracy_opt 99.39
+[eval] precision_opt 69.74
+[eval] f1_opt 76.81
+[eval] recall_opt 85.48
+[eval] auc_opt 92.52
+[eval] accuracy_1 99.45
+[eval] precision_1 100.00
+[eval] f1_1 69.47
+[eval] recall_1 53.23
+[eval] auc_1 76.61
+[eval] n_data_in_strip 91
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 94/99 step-time 783.61s average total loss 0.00111
+[eval] total_loss 0.00653
+[eval] cost_sensitive_loss 0.52381
+[eval] accuracy_0 99.50
+[eval] precision_0 84.62
+[eval] f1_0 77.19
+[eval] recall_0 70.97
+[eval] auc_0 85.41
+[eval] accuracy_opt 99.58
+[eval] precision_opt 91.67
+[eval] f1_opt 80.00
+[eval] recall_opt 70.97
+[eval] auc_opt 85.45
+[eval] accuracy_1 99.41
+[eval] precision_1 100.00
+[eval] f1_1 66.67
+[eval] recall_1 50.00
+[eval] auc_1 75.00
+[eval] n_data_in_strip 82
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 95/99 step-time 780.70s average total loss 0.00104
+[eval] total_loss 0.00793
+[eval] cost_sensitive_loss 0.97059
+[eval] accuracy_0 99.52
+[eval] precision_0 87.76
+[eval] f1_0 77.48
+[eval] recall_0 69.35
+[eval] auc_0 84.62
+[eval] accuracy_opt 99.52
+[eval] precision_opt 87.76
+[eval] f1_opt 77.48
+[eval] recall_opt 69.35
+[eval] auc_opt 84.62
+[eval] accuracy_1 99.43
+[eval] precision_1 100.00
+[eval] f1_1 68.09
+[eval] recall_1 51.61
+[eval] auc_1 75.81
+[eval] n_data_in_strip 68
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 96/99 step-time 782.96s average total loss 0.00103
+[eval] total_loss 0.00533
+[eval] cost_sensitive_loss 0.60526
+[eval] accuracy_0 99.49
+[eval] precision_0 77.78
+[eval] f1_0 78.40
+[eval] recall_0 79.03
+[eval] auc_0 89.38
+[eval] accuracy_opt 99.64
+[eval] precision_opt 89.09
+[eval] f1_opt 83.76
+[eval] recall_opt 79.03
+[eval] auc_opt 89.46
+[eval] accuracy_1 99.47
+[eval] precision_1 100.00
+[eval] f1_1 70.83
+[eval] recall_1 54.84
+[eval] auc_1 77.42
+[eval] n_data_in_strip 75
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 97/99 step-time 781.25s average total loss 0.00103
+[eval] total_loss 0.00653
+[eval] cost_sensitive_loss 0.92105
+[eval] accuracy_0 99.47
+[eval] precision_0 79.31
+[eval] f1_0 76.67
+[eval] recall_0 74.19
+[eval] auc_0 86.98
+[eval] accuracy_opt 99.49
+[eval] precision_opt 80.70
+[eval] f1_opt 77.31
+[eval] recall_opt 74.19
+[eval] auc_opt 86.99
+[eval] accuracy_1 99.50
+[eval] precision_1 100.00
+[eval] f1_1 73.47
+[eval] recall_1 58.06
+[eval] auc_1 79.03
+[eval] n_data_in_strip 71
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 98/99 step-time 786.49s average total loss 0.00108
+[eval] total_loss 0.00662
+[eval] cost_sensitive_loss 0.70690
+[eval] accuracy_0 99.20
+[eval] precision_0 62.20
+[eval] f1_0 70.83
+[eval] recall_0 82.26
+[eval] auc_0 90.83
+[eval] accuracy_opt 99.31
+[eval] precision_opt 67.11
+[eval] f1_opt 73.91
+[eval] recall_opt 82.26
+[eval] auc_opt 90.89
+[eval] accuracy_1 99.50
+[eval] precision_1 95.00
+[eval] f1_1 74.51
+[eval] recall_1 61.29
+[eval] auc_1 80.63
+[eval] n_data_in_strip 97
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 99/99 step-time 781.93s average total loss 0.00094
+[eval] total_loss 0.00608
+[eval] cost_sensitive_loss 0.97368
+[eval] accuracy_0 99.49
+[eval] precision_0 77.78
+[eval] f1_0 78.40
+[eval] recall_0 79.03
+[eval] auc_0 89.38
+[eval] accuracy_opt 99.50
+[eval] precision_opt 79.03
+[eval] f1_opt 79.03
+[eval] recall_opt 79.03
+[eval] auc_opt 89.39
+[eval] accuracy_1 99.52
+[eval] precision_1 100.00
+[eval] f1_1 74.75
+[eval] recall_1 59.68
+[eval] auc_1 79.84
+[eval] n_data_in_strip 72
+-----------------------------------------------------
+Finish training process.

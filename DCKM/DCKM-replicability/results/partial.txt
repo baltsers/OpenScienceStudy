@@ -1,0 +1,2426 @@
+2021-05-29 11:22:13.352851: I tensorflow/stream_executor/platform/default/dso_loader.cc:44] Successfully opened dynamic library cudart64_100.dll
+WARNING:tensorflow:From C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\tensorflow_core\python\compat\v2_compat.py:68: disable_resource_variables (from tensorflow.python.ops.variable_scope) is deprecated and will be removed in a future version.
+Instructions for updating:
+non-resource variables are not supported in the long term
+List parameters {
+        batch_size: 64
+        data_size: full_dataset
+        dataset_name: 6_projects
+        datetime: 2021-29-5-11-22-16
+        display_step: 1
+        embedding_dimension: 100
+        gamma_init: 0.5
+        global_step: <tf.Variable 'global_step:0' shape=() dtype=int32_ref>
+        hidden_size: 128
+        lamda_l2: 0.01
+        learning_rate: 0.0005
+        logging_path: log
+        max_gradient_norm: 1.0
+        num_random_features: 512
+        num_train_steps: 100
+        optimizer: adam
+        running_mode: 1
+        train_gamma: False
+        vocab_assembly_size: 256
+}
+Start training process.
+Start pre-processing data.
+-----------------------------------------------------
+Choosing full dataset ...
+
+x_train (opcode & assembly) (21174,)
+y_train (21174,)
+x_valid (opcode & assembly) (2647,)
+y_valid (2647,)
+x_test (opcode & assembly) (2647,)
+y_test (2647,)
+max-length 300
+vocab_opcode_size 256
+x_train (opcode & assembly) (16684,)
+y_train (16684,)
+x_valid (opcode & assembly) (2086,)
+y_valid (2086,)
+x_test (opcode & assembly) (2086,)
+y_test (2086,)
+max-length 300
+vocab_opcode_size 256
+WARNING:tensorflow:From .\main_partial_repro.py:70: GRUCell.__init__ (from tensorflow.python.ops.rnn_cell_impl) is deprecated and will be removed in a future version.
+Instructions for updating:
+This class is equivalent as tf.keras.layers.GRUCell, and will be replaced by that in Tensorflow 2.0.
+WARNING:tensorflow:From .\main_partial_repro.py:72: bidirectional_dynamic_rnn (from tensorflow.python.ops.rnn) is deprecated and will be removed in a future version.
+Instructions for updating:
+Please use `keras.layers.Bidirectional(keras.layers.RNN(cell))`, which is equivalent to this API
+WARNING:tensorflow:From C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\tensorflow_core\python\ops\rnn.py:464: dynamic_rnn (from tensorflow.python.ops.rnn) is deprecated and will be removed in a future version.
+Instructions for updating:
+Please use `keras.layers.RNN(cell)`, which is equivalent to this API
+WARNING:tensorflow:From C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\tensorflow_core\python\ops\rnn_cell_impl.py:559: Layer.add_variable (from tensorflow.python.keras.engine.base_layer) is deprecated and will be removed in a future version.
+Instructions for updating:
+Please use `layer.add_weight` method instead.
+WARNING:tensorflow:From C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\tensorflow_core\python\ops\rnn_cell_impl.py:565: calling Constant.__init__ (from tensorflow.python.ops.init_ops) with dtype is deprecated and will be removed in a future version.
+Instructions for updating:
+Call initializer instance with the dtype argument instead of passing it to the constructor
+WARNING:tensorflow:From C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\tensorflow_core\python\ops\rnn_cell_impl.py:575: calling Zeros.__init__ (from tensorflow.python.ops.init_ops) with dtype is deprecated and will be removed in a future version.
+Instructions for updating:
+Call initializer instance with the dtype argument instead of passing it to the constructor
+WARNING:tensorflow:From C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\tensorflow_core\python\ops\rnn.py:244: where (from tensorflow.python.ops.array_ops) is deprecated and will be removed in a future version.
+Instructions for updating:
+Use tf.where in 2.0, which has the same broadcast rule as np.where
+2021-05-29 11:24:28.238656: I tensorflow/core/platform/cpu_feature_guard.cc:142] Your CPU supports instructions that this TensorFlow binary was not compiled to use: AVX AVX2
+2021-05-29 11:24:28.244350: I tensorflow/stream_executor/platform/default/dso_loader.cc:44] Successfully opened dynamic library nvcuda.dll
+2021-05-29 11:24:28.274002: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1618] Found device 0 with properties:
+name: GeForce RTX 2070 with Max-Q Design major: 7 minor: 5 memoryClockRate(GHz): 1.305
+pciBusID: 0000:01:00.0
+2021-05-29 11:24:28.274307: I tensorflow/stream_executor/platform/default/dso_loader.cc:44] Successfully opened dynamic library cudart64_100.dll
+2021-05-29 11:24:28.278526: I tensorflow/stream_executor/platform/default/dso_loader.cc:44] Successfully opened dynamic library cublas64_100.dll
+2021-05-29 11:24:28.281637: I tensorflow/stream_executor/platform/default/dso_loader.cc:44] Successfully opened dynamic library cufft64_100.dll
+2021-05-29 11:24:28.283127: I tensorflow/stream_executor/platform/default/dso_loader.cc:44] Successfully opened dynamic library curand64_100.dll
+2021-05-29 11:24:28.286834: I tensorflow/stream_executor/platform/default/dso_loader.cc:44] Successfully opened dynamic library cusolver64_100.dll
+2021-05-29 11:24:28.289564: I tensorflow/stream_executor/platform/default/dso_loader.cc:44] Successfully opened dynamic library cusparse64_100.dll
+2021-05-29 11:24:28.298465: I tensorflow/stream_executor/platform/default/dso_loader.cc:44] Successfully opened dynamic library cudnn64_7.dll
+2021-05-29 11:24:28.298755: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1746] Adding visible gpu devices: 0
+2021-05-29 11:24:28.827333: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1159] Device interconnect StreamExecutor with strength 1 edge matrix:
+2021-05-29 11:24:28.827582: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1165]      0
+2021-05-29 11:24:28.828378: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1178] 0:   N
+2021-05-29 11:24:28.829215: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1304] Created TensorFlow device (/job:localhost/replica:0/task:0/device:GPU:0 with 6723 MB memory) -> physical GPU (device: 0, name: GeForce RTX 2070 with Max-Q Design, pci bus id: 0000:01:00.0, compute capability: 7.5)
+Create the model with fresh parameters
+2021-05-29 11:24:31.408389: I tensorflow/stream_executor/platform/default/dso_loader.cc:44] Successfully opened dynamic library cublas64_100.dll
+Processed 100.00% of mini-batches
+
+global step 0/99 step-time 248.20s average total loss 0.03014
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+[eval] total_loss 0.02203
+[eval] cost_sensitive_loss 0.89465
+[eval] accuracy_0 99.02
+[eval] precision_0 0.00
+[eval] f1_0 0.00
+[eval] recall_0 0.00
+[eval] auc_0 50.00
+[eval] accuracy_opt 99.02
+[eval] precision_opt 0.00
+[eval] f1_opt 0.00
+[eval] recall_opt 0.00
+[eval] auc_opt 50.00
+[eval] accuracy_1 99.02
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 50.00
+[eval] n_data_in_strip 668
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 1/99 step-time 264.48s average total loss 0.02157
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+[eval] total_loss 0.01929
+[eval] cost_sensitive_loss 0.92724
+[eval] accuracy_0 99.02
+[eval] precision_0 0.00
+[eval] f1_0 0.00
+[eval] recall_0 0.00
+[eval] auc_0 50.00
+[eval] accuracy_opt 99.02
+[eval] precision_opt 0.00
+[eval] f1_opt 0.00
+[eval] recall_opt 0.00
+[eval] auc_opt 50.00
+[eval] accuracy_1 99.02
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 50.00
+[eval] n_data_in_strip 600
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 2/99 step-time 270.03s average total loss 0.01887
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+[eval] total_loss 0.01701
+[eval] cost_sensitive_loss 2.00452
+[eval] accuracy_0 99.02
+[eval] precision_0 0.00
+[eval] f1_0 0.00
+[eval] recall_0 0.00
+[eval] auc_0 50.00
+[eval] accuracy_opt 99.02
+[eval] precision_opt 0.00
+[eval] f1_opt 0.00
+[eval] recall_opt 0.00
+[eval] auc_opt 50.00
+[eval] accuracy_1 99.02
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 50.00
+[eval] n_data_in_strip 568
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 3/99 step-time 263.37s average total loss 0.01807
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+[eval] total_loss 0.01745
+[eval] cost_sensitive_loss 0.99624
+[eval] accuracy_0 99.02
+[eval] precision_0 0.00
+[eval] f1_0 0.00
+[eval] recall_0 0.00
+[eval] auc_0 50.00
+[eval] accuracy_opt 99.02
+[eval] precision_opt 0.00
+[eval] f1_opt 0.00
+[eval] recall_opt 0.00
+[eval] auc_opt 50.00
+[eval] accuracy_1 99.02
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 50.00
+[eval] n_data_in_strip 618
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 4/99 step-time 272.51s average total loss 0.01665
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+[eval] total_loss 0.02175
+[eval] cost_sensitive_loss 0.90767
+[eval] accuracy_0 80.57
+[eval] precision_0 1.79
+[eval] f1_0 3.40
+[eval] recall_0 35.00
+[eval] auc_0 58.01
+[eval] accuracy_opt 82.62
+[eval] precision_opt 2.00
+[eval] f1_opt 3.78
+[eval] recall_opt 35.00
+[eval] auc_opt 59.04
+[eval] accuracy_1 99.02
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 50.00
+[eval] n_data_in_strip 794
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 5/99 step-time 263.07s average total loss 0.01487
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+[eval] total_loss 0.01386
+[eval] cost_sensitive_loss 0.97143
+[eval] accuracy_0 99.02
+[eval] precision_0 0.00
+[eval] f1_0 0.00
+[eval] recall_0 0.00
+[eval] auc_0 50.00
+[eval] accuracy_opt 99.02
+[eval] precision_opt 0.00
+[eval] f1_opt 0.00
+[eval] recall_opt 0.00
+[eval] auc_opt 50.00
+[eval] accuracy_1 99.02
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 50.00
+[eval] n_data_in_strip 372
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 6/99 step-time 263.78s average total loss 0.01416
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+[eval] total_loss 0.01423
+[eval] cost_sensitive_loss 0.79300
+[eval] accuracy_0 97.12
+[eval] precision_0 6.67
+[eval] f1_0 9.23
+[eval] recall_0 15.00
+[eval] auc_0 56.46
+[eval] accuracy_opt 97.61
+[eval] precision_opt 8.57
+[eval] f1_opt 10.91
+[eval] recall_opt 15.00
+[eval] auc_opt 56.71
+[eval] accuracy_1 99.02
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 50.00
+[eval] n_data_in_strip 433
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 7/99 step-time 264.17s average total loss 0.01177
+[eval] total_loss 0.02426
+[eval] cost_sensitive_loss 0.86782
+[eval] accuracy_0 91.75
+[eval] precision_0 3.73
+[eval] f1_0 6.63
+[eval] recall_0 30.00
+[eval] auc_0 61.18
+[eval] accuracy_opt 92.38
+[eval] precision_opt 4.05
+[eval] f1_opt 7.14
+[eval] recall_opt 30.00
+[eval] auc_opt 61.50
+[eval] accuracy_1 99.12
+[eval] precision_1 100.00
+[eval] f1_1 18.18
+[eval] recall_1 10.00
+[eval] auc_1 55.00
+[eval] n_data_in_strip 437
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 8/99 step-time 267.70s average total loss 0.01064
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+[eval] total_loss 0.01392
+[eval] cost_sensitive_loss 0.98113
+[eval] accuracy_0 99.12
+[eval] precision_0 100.00
+[eval] f1_0 18.18
+[eval] recall_0 10.00
+[eval] auc_0 55.00
+[eval] accuracy_opt 99.12
+[eval] precision_opt 100.00
+[eval] f1_opt 18.18
+[eval] recall_opt 10.00
+[eval] auc_opt 55.00
+[eval] accuracy_1 99.02
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 50.00
+[eval] n_data_in_strip 301
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 9/99 step-time 264.10s average total loss 0.00827
+[eval] total_loss 0.01374
+[eval] cost_sensitive_loss 0.90141
+[eval] accuracy_0 99.12
+[eval] precision_0 100.00
+[eval] f1_0 18.18
+[eval] recall_0 10.00
+[eval] auc_0 55.00
+[eval] accuracy_opt 99.12
+[eval] precision_opt 100.00
+[eval] f1_opt 18.18
+[eval] recall_opt 10.00
+[eval] auc_opt 55.00
+[eval] accuracy_1 99.12
+[eval] precision_1 100.00
+[eval] f1_1 18.18
+[eval] recall_1 10.00
+[eval] auc_1 55.00
+[eval] n_data_in_strip 215
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 10/99 step-time 263.63s average total loss 0.00801
+[eval] total_loss 0.01552
+[eval] cost_sensitive_loss 0.98305
+[eval] accuracy_0 97.41
+[eval] precision_0 7.69
+[eval] f1_0 10.17
+[eval] recall_0 15.00
+[eval] auc_0 56.61
+[eval] accuracy_opt 97.46
+[eval] precision_opt 7.89
+[eval] f1_opt 10.34
+[eval] recall_opt 15.00
+[eval] auc_opt 56.64
+[eval] accuracy_1 99.12
+[eval] precision_1 100.00
+[eval] f1_1 18.18
+[eval] recall_1 10.00
+[eval] auc_1 55.00
+[eval] n_data_in_strip 238
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 11/99 step-time 261.93s average total loss 0.00753
+[eval] total_loss 0.03926
+[eval] cost_sensitive_loss 0.86944
+[eval] accuracy_0 89.70
+[eval] precision_0 2.96
+[eval] f1_0 5.38
+[eval] recall_0 30.00
+[eval] auc_0 60.14
+[eval] accuracy_opt 90.67
+[eval] precision_opt 3.28
+[eval] f1_opt 5.91
+[eval] recall_opt 30.00
+[eval] auc_opt 60.64
+[eval] accuracy_1 99.12
+[eval] precision_1 100.00
+[eval] f1_1 18.18
+[eval] recall_1 10.00
+[eval] auc_1 55.00
+[eval] n_data_in_strip 403
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 12/99 step-time 265.64s average total loss 0.00661
+[eval] total_loss 0.01583
+[eval] cost_sensitive_loss 0.55556
+[eval] accuracy_0 98.97
+[eval] precision_0 40.00
+[eval] f1_0 16.00
+[eval] recall_0 10.00
+[eval] auc_0 54.93
+[eval] accuracy_opt 98.97
+[eval] precision_opt 40.00
+[eval] f1_opt 16.00
+[eval] recall_opt 10.00
+[eval] auc_opt 54.93
+[eval] accuracy_1 99.12
+[eval] precision_1 100.00
+[eval] f1_1 18.18
+[eval] recall_1 10.00
+[eval] auc_1 55.00
+[eval] n_data_in_strip 170
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 13/99 step-time 261.60s average total loss 0.00630
+[eval] total_loss 0.01681
+[eval] cost_sensitive_loss 0.84211
+[eval] accuracy_0 98.88
+[eval] precision_0 28.57
+[eval] f1_0 14.81
+[eval] recall_0 10.00
+[eval] auc_0 54.88
+[eval] accuracy_opt 98.88
+[eval] precision_opt 28.57
+[eval] f1_opt 14.81
+[eval] recall_opt 10.00
+[eval] auc_opt 54.88
+[eval] accuracy_1 99.12
+[eval] precision_1 100.00
+[eval] f1_1 18.18
+[eval] recall_1 10.00
+[eval] auc_1 55.00
+[eval] n_data_in_strip 169
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 14/99 step-time 266.03s average total loss 0.00513
+[eval] total_loss 0.02386
+[eval] cost_sensitive_loss 0.81333
+[eval] accuracy_0 92.58
+[eval] precision_0 3.52
+[eval] f1_0 6.17
+[eval] recall_0 25.00
+[eval] auc_0 59.12
+[eval] accuracy_opt 93.46
+[eval] precision_opt 4.03
+[eval] f1_opt 6.94
+[eval] recall_opt 25.00
+[eval] auc_opt 59.57
+[eval] accuracy_1 99.12
+[eval] precision_1 100.00
+[eval] f1_1 18.18
+[eval] recall_1 10.00
+[eval] auc_1 55.00
+[eval] n_data_in_strip 270
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 15/99 step-time 261.74s average total loss 0.00494
+[eval] total_loss 0.01943
+[eval] cost_sensitive_loss 0.69231
+[eval] accuracy_0 96.00
+[eval] precision_0 6.94
+[eval] f1_0 10.87
+[eval] recall_0 25.00
+[eval] auc_0 60.85
+[eval] accuracy_opt 96.83
+[eval] precision_opt 9.09
+[eval] f1_opt 13.33
+[eval] recall_opt 25.00
+[eval] auc_opt 61.27
+[eval] accuracy_1 99.12
+[eval] precision_1 100.00
+[eval] f1_1 18.18
+[eval] recall_1 10.00
+[eval] auc_1 55.00
+[eval] n_data_in_strip 207
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 16/99 step-time 262.97s average total loss 0.00480
+[eval] total_loss 0.03413
+[eval] cost_sensitive_loss 0.87784
+[eval] accuracy_0 86.08
+[eval] precision_0 2.85
+[eval] f1_0 5.32
+[eval] recall_0 40.00
+[eval] auc_0 63.27
+[eval] accuracy_opt 87.40
+[eval] precision_opt 3.15
+[eval] f1_opt 5.84
+[eval] recall_opt 40.00
+[eval] auc_opt 63.93
+[eval] accuracy_1 99.12
+[eval] precision_1 100.00
+[eval] f1_1 18.18
+[eval] recall_1 10.00
+[eval] auc_1 55.00
+[eval] n_data_in_strip 405
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 17/99 step-time 266.03s average total loss 0.00466
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+[eval] total_loss 0.01729
+[eval] cost_sensitive_loss 2.54646
+[eval] accuracy_0 96.53
+[eval] precision_0 5.26
+[eval] f1_0 7.79
+[eval] recall_0 15.00
+[eval] auc_0 56.17
+[eval] accuracy_opt 96.97
+[eval] precision_opt 6.25
+[eval] f1_opt 8.82
+[eval] recall_opt 15.00
+[eval] auc_opt 56.39
+[eval] accuracy_1 99.02
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 50.00
+[eval] n_data_in_strip 184
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 18/99 step-time 263.85s average total loss 0.00450
+[eval] total_loss 0.03492
+[eval] cost_sensitive_loss 0.99169
+[eval] accuracy_0 85.21
+[eval] precision_0 2.99
+[eval] f1_0 5.61
+[eval] recall_0 45.00
+[eval] auc_0 65.30
+[eval] accuracy_opt 85.35
+[eval] precision_opt 3.02
+[eval] f1_opt 5.66
+[eval] recall_opt 45.00
+[eval] auc_opt 65.37
+[eval] accuracy_1 99.12
+[eval] precision_1 100.00
+[eval] f1_1 18.18
+[eval] recall_1 10.00
+[eval] auc_1 55.00
+[eval] n_data_in_strip 411
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 19/99 step-time 262.80s average total loss 0.00426
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+[eval] total_loss 0.03019
+[eval] cost_sensitive_loss 0.93839
+[eval] accuracy_0 92.97
+[eval] precision_0 4.41
+[eval] f1_0 7.69
+[eval] recall_0 30.00
+[eval] auc_0 61.79
+[eval] accuracy_opt 93.07
+[eval] precision_opt 4.48
+[eval] f1_opt 7.79
+[eval] recall_opt 30.00
+[eval] auc_opt 61.84
+[eval] accuracy_1 99.02
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 50.00
+[eval] n_data_in_strip 274
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 20/99 step-time 263.46s average total loss 0.00423
+[eval] total_loss 0.01875
+[eval] cost_sensitive_loss 0.99206
+[eval] accuracy_0 96.44
+[eval] precision_0 5.08
+[eval] f1_0 7.59
+[eval] recall_0 15.00
+[eval] auc_0 56.12
+[eval] accuracy_opt 96.44
+[eval] precision_opt 5.08
+[eval] f1_opt 7.59
+[eval] recall_opt 15.00
+[eval] auc_opt 56.12
+[eval] accuracy_1 99.12
+[eval] precision_1 100.00
+[eval] f1_1 18.18
+[eval] recall_1 10.00
+[eval] auc_1 55.00
+[eval] n_data_in_strip 167
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 21/99 step-time 265.30s average total loss 0.00353
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+[eval] total_loss 0.02169
+[eval] cost_sensitive_loss 0.84211
+[eval] accuracy_0 95.51
+[eval] precision_0 3.85
+[eval] f1_0 6.12
+[eval] recall_0 15.00
+[eval] auc_0 55.65
+[eval] accuracy_opt 95.95
+[eval] precision_opt 4.35
+[eval] f1_opt 6.74
+[eval] recall_opt 15.00
+[eval] auc_opt 55.87
+[eval] accuracy_1 99.02
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 50.00
+[eval] n_data_in_strip 175
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 22/99 step-time 262.19s average total loss 0.00349
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+[eval] total_loss 0.02632
+[eval] cost_sensitive_loss 0.84293
+[eval] accuracy_0 92.82
+[eval] precision_0 3.65
+[eval] f1_0 6.37
+[eval] recall_0 25.00
+[eval] auc_0 59.25
+[eval] accuracy_opt 93.80
+[eval] precision_opt 4.27
+[eval] f1_opt 7.30
+[eval] recall_opt 25.00
+[eval] auc_opt 59.74
+[eval] accuracy_1 99.02
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 50.00
+[eval] n_data_in_strip 234
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 23/99 step-time 262.46s average total loss 0.00325
+[eval] total_loss 0.05224
+[eval] cost_sensitive_loss 0.93953
+[eval] accuracy_0 91.36
+[eval] precision_0 3.55
+[eval] f1_0 6.35
+[eval] recall_0 30.00
+[eval] auc_0 60.98
+[eval] accuracy_opt 91.50
+[eval] precision_opt 3.61
+[eval] f1_opt 6.45
+[eval] recall_opt 30.00
+[eval] auc_opt 61.06
+[eval] accuracy_1 98.88
+[eval] precision_1 28.57
+[eval] f1_1 14.81
+[eval] recall_1 10.00
+[eval] auc_1 54.88
+[eval] n_data_in_strip 259
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 24/99 step-time 265.64s average total loss 0.00277
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+[eval] total_loss 0.02834
+[eval] cost_sensitive_loss 0.64407
+[eval] accuracy_0 93.12
+[eval] precision_0 3.82
+[eval] f1_0 6.62
+[eval] recall_0 25.00
+[eval] auc_0 59.39
+[eval] accuracy_opt 94.97
+[eval] precision_opt 5.38
+[eval] f1_opt 8.85
+[eval] recall_opt 25.00
+[eval] auc_opt 60.33
+[eval] accuracy_1 99.02
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 50.00
+[eval] n_data_in_strip 221
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 25/99 step-time 263.17s average total loss 0.00292
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+[eval] total_loss 0.03307
+[eval] cost_sensitive_loss 0.95023
+[eval] accuracy_0 90.97
+[eval] precision_0 3.39
+[eval] f1_0 6.09
+[eval] recall_0 30.00
+[eval] auc_0 60.78
+[eval] accuracy_opt 91.36
+[eval] precision_opt 3.55
+[eval] f1_opt 6.35
+[eval] recall_opt 30.00
+[eval] auc_opt 60.98
+[eval] accuracy_1 99.02
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 50.00
+[eval] n_data_in_strip 265
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 26/99 step-time 262.44s average total loss 0.00270
+[eval] total_loss 0.03235
+[eval] cost_sensitive_loss 0.82895
+[eval] accuracy_0 94.24
+[eval] precision_0 5.45
+[eval] f1_0 9.23
+[eval] recall_0 30.00
+[eval] auc_0 62.44
+[eval] accuracy_opt 94.73
+[eval] precision_opt 6.00
+[eval] f1_opt 10.00
+[eval] recall_opt 30.00
+[eval] auc_opt 62.68
+[eval] accuracy_1 99.07
+[eval] precision_1 66.67
+[eval] f1_1 17.39
+[eval] recall_1 10.00
+[eval] auc_1 54.98
+[eval] n_data_in_strip 195
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 27/99 step-time 264.30s average total loss 0.00315
+[eval] total_loss 0.02030
+[eval] cost_sensitive_loss 0.95062
+[eval] accuracy_0 97.95
+[eval] precision_0 10.71
+[eval] f1_0 12.50
+[eval] recall_0 15.00
+[eval] auc_0 56.88
+[eval] accuracy_opt 98.00
+[eval] precision_opt 11.11
+[eval] f1_opt 12.77
+[eval] recall_opt 15.00
+[eval] auc_opt 56.91
+[eval] accuracy_1 99.12
+[eval] precision_1 100.00
+[eval] f1_1 18.18
+[eval] recall_1 10.00
+[eval] auc_1 55.00
+[eval] n_data_in_strip 121
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 28/99 step-time 263.05s average total loss 0.00297
+[eval] total_loss 0.08235
+[eval] cost_sensitive_loss 0.87973
+[eval] accuracy_0 78.86
+[eval] precision_0 1.86
+[eval] f1_0 3.56
+[eval] recall_0 40.00
+[eval] auc_0 59.62
+[eval] accuracy_opt 81.10
+[eval] precision_opt 2.09
+[eval] f1_opt 3.97
+[eval] recall_opt 40.00
+[eval] auc_opt 60.75
+[eval] accuracy_1 98.34
+[eval] precision_1 15.00
+[eval] f1_1 15.00
+[eval] recall_1 15.00
+[eval] auc_1 57.08
+[eval] n_data_in_strip 495
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 29/99 step-time 266.97s average total loss 0.00240
+[eval] total_loss 0.05696
+[eval] cost_sensitive_loss 0.64561
+[eval] accuracy_0 87.35
+[eval] precision_0 2.39
+[eval] f1_0 4.43
+[eval] recall_0 30.00
+[eval] auc_0 58.96
+[eval] accuracy_opt 91.21
+[eval] precision_opt 3.49
+[eval] f1_opt 6.25
+[eval] recall_opt 30.00
+[eval] auc_opt 60.91
+[eval] accuracy_1 99.12
+[eval] precision_1 100.00
+[eval] f1_1 18.18
+[eval] recall_1 10.00
+[eval] auc_1 55.00
+[eval] n_data_in_strip 319
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 30/99 step-time 297.59s average total loss 0.00229
+[eval] total_loss 0.04753
+[eval] cost_sensitive_loss 0.87156
+[eval] accuracy_0 85.40
+[eval] precision_0 2.39
+[eval] f1_0 4.47
+[eval] recall_0 35.00
+[eval] auc_0 60.45
+[eval] accuracy_opt 87.11
+[eval] precision_opt 2.71
+[eval] f1_opt 5.04
+[eval] recall_opt 35.00
+[eval] auc_opt 61.31
+[eval] accuracy_1 99.12
+[eval] precision_1 100.00
+[eval] f1_1 18.18
+[eval] recall_1 10.00
+[eval] auc_1 55.00
+[eval] n_data_in_strip 368
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 31/99 step-time 266.44s average total loss 0.00229
+[eval] total_loss 0.02577
+[eval] cost_sensitive_loss 0.73684
+[eval] accuracy_0 94.73
+[eval] precision_0 5.10
+[eval] f1_0 8.47
+[eval] recall_0 25.00
+[eval] auc_0 60.21
+[eval] accuracy_opt 95.65
+[eval] precision_opt 6.33
+[eval] f1_opt 10.10
+[eval] recall_opt 25.00
+[eval] auc_opt 60.68
+[eval] accuracy_1 98.93
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 49.95
+[eval] n_data_in_strip 170
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 32/99 step-time 266.40s average total loss 0.00216
+[eval] total_loss 0.02774
+[eval] cost_sensitive_loss 0.59231
+[eval] accuracy_0 94.58
+[eval] precision_0 4.95
+[eval] f1_0 8.26
+[eval] recall_0 25.00
+[eval] auc_0 60.13
+[eval] accuracy_opt 96.29
+[eval] precision_opt 7.58
+[eval] f1_opt 11.63
+[eval] recall_opt 25.00
+[eval] auc_opt 61.00
+[eval] accuracy_1 98.93
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 49.95
+[eval] n_data_in_strip 167
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 33/99 step-time 263.38s average total loss 0.00231
+[eval] total_loss 0.07255
+[eval] cost_sensitive_loss 0.68407
+[eval] accuracy_0 83.30
+[eval] precision_0 1.80
+[eval] f1_0 3.39
+[eval] recall_0 30.00
+[eval] auc_0 56.91
+[eval] accuracy_opt 87.55
+[eval] precision_opt 2.43
+[eval] f1_opt 4.49
+[eval] recall_opt 30.00
+[eval] auc_opt 59.06
+[eval] accuracy_1 98.97
+[eval] precision_1 40.00
+[eval] f1_1 16.00
+[eval] recall_1 10.00
+[eval] auc_1 54.93
+[eval] n_data_in_strip 401
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 34/99 step-time 263.09s average total loss 0.00211
+[eval] total_loss 0.02468
+[eval] cost_sensitive_loss 0.86567
+[eval] accuracy_0 94.19
+[eval] precision_0 4.59
+[eval] f1_0 7.75
+[eval] recall_0 25.00
+[eval] auc_0 59.94
+[eval] accuracy_opt 94.78
+[eval] precision_opt 5.15
+[eval] f1_opt 8.55
+[eval] recall_opt 25.00
+[eval] auc_opt 60.23
+[eval] accuracy_1 98.97
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 49.98
+[eval] n_data_in_strip 168
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 35/99 step-time 262.63s average total loss 0.00205
+[eval] total_loss 0.03881
+[eval] cost_sensitive_loss 0.77253
+[eval] accuracy_0 89.60
+[eval] precision_0 2.46
+[eval] f1_0 4.48
+[eval] recall_0 25.00
+[eval] auc_0 57.62
+[eval] accuracy_opt 91.75
+[eval] precision_opt 3.14
+[eval] f1_opt 5.59
+[eval] recall_opt 25.00
+[eval] auc_opt 58.70
+[eval] accuracy_1 99.07
+[eval] precision_1 66.67
+[eval] f1_1 17.39
+[eval] recall_1 10.00
+[eval] auc_1 54.98
+[eval] n_data_in_strip 267
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 36/99 step-time 266.82s average total loss 0.00200
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+[eval] total_loss 0.01805
+[eval] cost_sensitive_loss 0.89815
+[eval] accuracy_0 95.41
+[eval] precision_0 4.88
+[eval] f1_0 7.84
+[eval] recall_0 20.00
+[eval] auc_0 58.08
+[eval] accuracy_opt 95.90
+[eval] precision_opt 5.56
+[eval] f1_opt 8.70
+[eval] recall_opt 20.00
+[eval] auc_opt 58.32
+[eval] accuracy_1 99.02
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 50.00
+[eval] n_data_in_strip 138
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 37/99 step-time 262.20s average total loss 0.00214
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+[eval] total_loss 0.07435
+[eval] cost_sensitive_loss 0.87352
+[eval] accuracy_0 76.46
+[eval] precision_0 1.47
+[eval] f1_0 2.82
+[eval] recall_0 35.00
+[eval] auc_0 55.94
+[eval] accuracy_opt 79.39
+[eval] precision_opt 1.68
+[eval] f1_opt 3.21
+[eval] recall_opt 35.00
+[eval] auc_opt 57.42
+[eval] accuracy_1 99.02
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 50.00
+[eval] n_data_in_strip 548
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 38/99 step-time 263.76s average total loss 0.00200
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+[eval] total_loss 0.02016
+[eval] cost_sensitive_loss 0.16279
+[eval] accuracy_0 98.68
+[eval] precision_0 18.18
+[eval] f1_0 12.90
+[eval] recall_0 10.00
+[eval] auc_0 54.78
+[eval] accuracy_opt 99.07
+[eval] precision_opt 66.67
+[eval] f1_opt 17.39
+[eval] recall_opt 10.00
+[eval] auc_opt 54.98
+[eval] accuracy_1 99.02
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 50.00
+[eval] n_data_in_strip 75
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 39/99 step-time 263.14s average total loss 0.00196
+[eval] total_loss 0.04452
+[eval] cost_sensitive_loss 0.95109
+[eval] accuracy_0 91.94
+[eval] precision_0 3.82
+[eval] f1_0 6.78
+[eval] recall_0 30.00
+[eval] auc_0 61.28
+[eval] accuracy_opt 92.19
+[eval] precision_opt 3.95
+[eval] f1_opt 6.98
+[eval] recall_opt 30.00
+[eval] auc_opt 61.40
+[eval] accuracy_1 98.97
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 49.98
+[eval] n_data_in_strip 221
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 40/99 step-time 273.27s average total loss 0.00204
+[eval] total_loss 0.07425
+[eval] cost_sensitive_loss 0.76947
+[eval] accuracy_0 84.38
+[eval] precision_0 1.92
+[eval] f1_0 3.61
+[eval] recall_0 30.00
+[eval] auc_0 57.46
+[eval] accuracy_opt 87.55
+[eval] precision_opt 2.43
+[eval] f1_opt 4.49
+[eval] recall_opt 30.00
+[eval] auc_opt 59.06
+[eval] accuracy_1 98.24
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 49.61
+[eval] n_data_in_strip 355
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 41/99 step-time 266.26s average total loss 0.00164
+[eval] total_loss 0.02885
+[eval] cost_sensitive_loss 0.87705
+[eval] accuracy_0 94.48
+[eval] precision_0 3.96
+[eval] f1_0 6.61
+[eval] recall_0 20.00
+[eval] auc_0 57.61
+[eval] accuracy_opt 95.02
+[eval] precision_opt 4.44
+[eval] f1_opt 7.27
+[eval] recall_opt 20.00
+[eval] auc_opt 57.88
+[eval] accuracy_1 99.07
+[eval] precision_1 66.67
+[eval] f1_1 17.39
+[eval] recall_1 10.00
+[eval] auc_1 54.98
+[eval] n_data_in_strip 149
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 42/99 step-time 266.54s average total loss 0.00168
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+[eval] total_loss 0.02054
+[eval] cost_sensitive_loss 0.75000
+[eval] accuracy_0 98.88
+[eval] precision_0 28.57
+[eval] f1_0 14.81
+[eval] recall_0 10.00
+[eval] auc_0 54.88
+[eval] accuracy_opt 98.93
+[eval] precision_opt 33.33
+[eval] f1_opt 15.38
+[eval] recall_opt 10.00
+[eval] auc_opt 54.90
+[eval] accuracy_1 99.02
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 50.00
+[eval] n_data_in_strip 60
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 43/99 step-time 263.68s average total loss 0.00172
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+[eval] total_loss 0.02142
+[eval] cost_sensitive_loss 0.00000
+[eval] accuracy_0 98.97
+[eval] precision_0 40.00
+[eval] f1_0 16.00
+[eval] recall_0 10.00
+[eval] auc_0 54.93
+[eval] accuracy_opt 99.12
+[eval] precision_opt 100.00
+[eval] f1_opt 18.18
+[eval] recall_opt 10.00
+[eval] auc_opt 55.00
+[eval] accuracy_1 99.02
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 50.00
+[eval] n_data_in_strip 54
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 44/99 step-time 263.72s average total loss 0.00151
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+[eval] total_loss 0.01745
+[eval] cost_sensitive_loss 0.51613
+[eval] accuracy_0 98.68
+[eval] precision_0 18.18
+[eval] f1_0 12.90
+[eval] recall_0 10.00
+[eval] auc_0 54.78
+[eval] accuracy_opt 98.88
+[eval] precision_opt 28.57
+[eval] f1_opt 14.81
+[eval] recall_opt 10.00
+[eval] auc_opt 54.88
+[eval] accuracy_1 99.02
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 50.00
+[eval] n_data_in_strip 54
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 45/99 step-time 261.98s average total loss 0.00138
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+[eval] total_loss 0.03337
+[eval] cost_sensitive_loss 0.67431
+[eval] accuracy_0 89.75
+[eval] precision_0 2.97
+[eval] f1_0 5.41
+[eval] recall_0 30.00
+[eval] auc_0 60.17
+[eval] accuracy_opt 92.72
+[eval] precision_opt 4.26
+[eval] f1_opt 7.45
+[eval] recall_opt 30.00
+[eval] auc_opt 61.67
+[eval] accuracy_1 99.02
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 50.00
+[eval] n_data_in_strip 241
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 46/99 step-time 263.43s average total loss 0.00138
+[eval] total_loss 0.03949
+[eval] cost_sensitive_loss 0.55556
+[eval] accuracy_0 92.33
+[eval] precision_0 4.03
+[eval] f1_0 7.10
+[eval] recall_0 30.00
+[eval] auc_0 61.47
+[eval] accuracy_opt 95.02
+[eval] precision_opt 6.38
+[eval] f1_opt 10.53
+[eval] recall_opt 30.00
+[eval] auc_opt 62.83
+[eval] accuracy_1 99.07
+[eval] precision_1 66.67
+[eval] f1_1 17.39
+[eval] recall_1 10.00
+[eval] auc_1 54.98
+[eval] n_data_in_strip 185
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 47/99 step-time 266.97s average total loss 0.00172
+[eval] total_loss 0.05196
+[eval] cost_sensitive_loss 0.70303
+[eval] accuracy_0 92.48
+[eval] precision_0 4.11
+[eval] f1_0 7.23
+[eval] recall_0 30.00
+[eval] auc_0 61.55
+[eval] accuracy_opt 93.85
+[eval] precision_opt 5.08
+[eval] f1_opt 8.70
+[eval] recall_opt 30.00
+[eval] auc_opt 62.24
+[eval] accuracy_1 98.97
+[eval] precision_1 40.00
+[eval] f1_1 16.00
+[eval] recall_1 10.00
+[eval] auc_1 54.93
+[eval] n_data_in_strip 196
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 48/99 step-time 266.97s average total loss 0.00158
+[eval] total_loss 0.09047
+[eval] cost_sensitive_loss 0.46853
+[eval] accuracy_0 83.50
+[eval] precision_0 2.11
+[eval] f1_0 3.98
+[eval] recall_0 35.00
+[eval] auc_0 59.49
+[eval] accuracy_opt 89.94
+[eval] precision_opt 3.50
+[eval] f1_opt 6.36
+[eval] recall_opt 35.00
+[eval] auc_opt 62.74
+[eval] accuracy_1 96.19
+[eval] precision_1 7.35
+[eval] f1_1 11.36
+[eval] recall_1 25.00
+[eval] auc_1 60.95
+[eval] n_data_in_strip 311
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 49/99 step-time 266.27s average total loss 0.00171
+[eval] total_loss 0.02654
+[eval] cost_sensitive_loss 0.80870
+[eval] accuracy_0 94.87
+[eval] precision_0 5.26
+[eval] f1_0 8.70
+[eval] recall_0 25.00
+[eval] auc_0 60.28
+[eval] accuracy_opt 95.61
+[eval] precision_opt 6.25
+[eval] f1_opt 10.00
+[eval] recall_opt 25.00
+[eval] auc_opt 60.65
+[eval] accuracy_1 98.97
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 49.98
+[eval] n_data_in_strip 141
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 50/99 step-time 266.92s average total loss 0.00158
+[eval] total_loss 0.02431
+[eval] cost_sensitive_loss 0.86792
+[eval] accuracy_0 95.12
+[eval] precision_0 5.56
+[eval] f1_0 9.09
+[eval] recall_0 25.00
+[eval] auc_0 60.40
+[eval] accuracy_opt 95.41
+[eval] precision_opt 5.95
+[eval] f1_opt 9.62
+[eval] recall_opt 25.00
+[eval] auc_opt 60.55
+[eval] accuracy_1 99.12
+[eval] precision_1 100.00
+[eval] f1_1 18.18
+[eval] recall_1 10.00
+[eval] auc_1 55.00
+[eval] n_data_in_strip 129
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 51/99 step-time 266.58s average total loss 0.00150
+[eval] total_loss 0.02928
+[eval] cost_sensitive_loss 0.54211
+[eval] accuracy_0 91.21
+[eval] precision_0 3.49
+[eval] f1_0 6.25
+[eval] recall_0 30.00
+[eval] auc_0 60.91
+[eval] accuracy_opt 94.68
+[eval] precision_opt 5.94
+[eval] f1_opt 9.92
+[eval] recall_opt 30.00
+[eval] auc_opt 62.66
+[eval] accuracy_1 99.12
+[eval] precision_1 100.00
+[eval] f1_1 18.18
+[eval] recall_1 10.00
+[eval] auc_1 55.00
+[eval] n_data_in_strip 215
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 52/99 step-time 266.50s average total loss 0.00132
+[eval] total_loss 0.04262
+[eval] cost_sensitive_loss 0.52752
+[eval] accuracy_0 89.70
+[eval] precision_0 2.96
+[eval] f1_0 5.38
+[eval] recall_0 30.00
+[eval] auc_0 60.14
+[eval] accuracy_opt 93.85
+[eval] precision_opt 5.08
+[eval] f1_opt 8.70
+[eval] recall_opt 30.00
+[eval] auc_opt 62.24
+[eval] accuracy_1 99.12
+[eval] precision_1 100.00
+[eval] f1_1 18.18
+[eval] recall_1 10.00
+[eval] auc_1 55.00
+[eval] n_data_in_strip 238
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 53/99 step-time 267.67s average total loss 0.00165
+[eval] total_loss 0.04582
+[eval] cost_sensitive_loss 0.91710
+[eval] accuracy_0 91.41
+[eval] precision_0 3.57
+[eval] f1_0 6.38
+[eval] recall_0 30.00
+[eval] auc_0 61.01
+[eval] accuracy_opt 91.89
+[eval] precision_opt 3.80
+[eval] f1_opt 6.74
+[eval] recall_opt 30.00
+[eval] auc_opt 61.25
+[eval] accuracy_1 99.12
+[eval] precision_1 100.00
+[eval] f1_1 18.18
+[eval] recall_1 10.00
+[eval] auc_1 55.00
+[eval] n_data_in_strip 220
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 54/99 step-time 264.19s average total loss 0.00169
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+[eval] total_loss 0.03207
+[eval] cost_sensitive_loss 0.49351
+[eval] accuracy_0 89.21
+[eval] precision_0 2.82
+[eval] f1_0 5.15
+[eval] recall_0 30.00
+[eval] auc_0 59.90
+[eval] accuracy_opt 94.34
+[eval] precision_opt 5.56
+[eval] f1_opt 9.38
+[eval] recall_opt 30.00
+[eval] auc_opt 62.49
+[eval] accuracy_1 99.02
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 50.00
+[eval] n_data_in_strip 262
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 55/99 step-time 264.76s average total loss 0.00157
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+[eval] total_loss 0.02545
+[eval] cost_sensitive_loss 0.50806
+[eval] accuracy_0 94.24
+[eval] precision_0 4.63
+[eval] f1_0 7.81
+[eval] recall_0 25.00
+[eval] auc_0 59.96
+[eval] accuracy_opt 96.48
+[eval] precision_opt 8.06
+[eval] f1_opt 12.20
+[eval] recall_opt 25.00
+[eval] auc_opt 61.09
+[eval] accuracy_1 99.02
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 50.00
+[eval] n_data_in_strip 145
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 56/99 step-time 264.52s average total loss 0.00131
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+[eval] total_loss 0.04560
+[eval] cost_sensitive_loss 0.83415
+[eval] accuracy_0 90.04
+[eval] precision_0 3.06
+[eval] f1_0 5.56
+[eval] recall_0 30.00
+[eval] auc_0 60.32
+[eval] accuracy_opt 91.26
+[eval] precision_opt 3.51
+[eval] f1_opt 6.28
+[eval] recall_opt 30.00
+[eval] auc_opt 60.93
+[eval] accuracy_1 99.02
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 50.00
+[eval] n_data_in_strip 225
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 57/99 step-time 263.48s average total loss 0.00126
+[eval] total_loss 0.07745
+[eval] cost_sensitive_loss 0.51654
+[eval] accuracy_0 80.47
+[eval] precision_0 1.53
+[eval] f1_0 2.91
+[eval] recall_0 30.00
+[eval] auc_0 55.48
+[eval] accuracy_opt 88.96
+[eval] precision_opt 2.75
+[eval] f1_opt 5.04
+[eval] recall_opt 30.00
+[eval] auc_opt 59.77
+[eval] accuracy_1 98.34
+[eval] precision_1 15.00
+[eval] f1_1 15.00
+[eval] recall_1 15.00
+[eval] auc_1 57.08
+[eval] n_data_in_strip 416
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 58/99 step-time 266.91s average total loss 0.00145
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+[eval] total_loss 0.05437
+[eval] cost_sensitive_loss 0.83624
+[eval] accuracy_0 86.28
+[eval] precision_0 2.55
+[eval] f1_0 4.75
+[eval] recall_0 35.00
+[eval] auc_0 60.89
+[eval] accuracy_opt 88.33
+[eval] precision_opt 3.00
+[eval] f1_opt 5.53
+[eval] recall_opt 35.00
+[eval] auc_opt 61.93
+[eval] accuracy_1 99.02
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 50.00
+[eval] n_data_in_strip 311
+-----------------------------------------------------
+Processed 100.00% of mini-batchesWARNING:tensorflow:From C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\tensorflow_core\python\training\saver.py:963: remove_checkpoint (from tensorflow.python.training.checkpoint_management) is deprecated and will be removed in a future version.
+Instructions for updating:
+Use standard file APIs to delete files with this prefix.
+
+
+global step 59/99 step-time 264.66s average total loss 0.00132
+[eval] total_loss 0.04435
+[eval] cost_sensitive_loss 0.37712
+[eval] accuracy_0 88.67
+[eval] precision_0 2.68
+[eval] f1_0 4.92
+[eval] recall_0 30.00
+[eval] auc_0 59.63
+[eval] accuracy_opt 95.02
+[eval] precision_opt 6.38
+[eval] f1_opt 10.53
+[eval] recall_opt 30.00
+[eval] auc_opt 62.83
+[eval] accuracy_1 99.12
+[eval] precision_1 100.00
+[eval] f1_1 18.18
+[eval] recall_1 10.00
+[eval] auc_1 55.00
+[eval] n_data_in_strip 254
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 60/99 step-time 264.72s average total loss 0.00139
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+[eval] total_loss 0.02669
+[eval] cost_sensitive_loss 0.45528
+[eval] accuracy_0 94.48
+[eval] precision_0 4.85
+[eval] f1_0 8.13
+[eval] recall_0 25.00
+[eval] auc_0 60.08
+[eval] accuracy_opt 96.83
+[eval] precision_opt 9.09
+[eval] f1_opt 13.33
+[eval] recall_opt 25.00
+[eval] auc_opt 61.27
+[eval] accuracy_1 99.02
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 50.00
+[eval] n_data_in_strip 145
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 61/99 step-time 263.83s average total loss 0.00141
+[eval] total_loss 0.08345
+[eval] cost_sensitive_loss 0.73065
+[eval] accuracy_0 70.07
+[eval] precision_0 1.15
+[eval] f1_0 2.23
+[eval] recall_0 35.00
+[eval] auc_0 52.71
+[eval] accuracy_opt 77.78
+[eval] precision_opt 1.56
+[eval] f1_opt 2.99
+[eval] recall_opt 35.00
+[eval] auc_opt 56.60
+[eval] accuracy_1 98.88
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 49.93
+[eval] n_data_in_strip 647
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 62/99 step-time 264.63s average total loss 0.00152
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+[eval] total_loss 0.02140
+[eval] cost_sensitive_loss 0.98291
+[eval] accuracy_0 94.58
+[eval] precision_0 4.95
+[eval] f1_0 8.26
+[eval] recall_0 25.00
+[eval] auc_0 60.13
+[eval] accuracy_opt 94.63
+[eval] precision_opt 5.00
+[eval] f1_opt 8.33
+[eval] recall_opt 25.00
+[eval] auc_opt 60.16
+[eval] accuracy_1 99.02
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 50.00
+[eval] n_data_in_strip 137
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 63/99 step-time 263.60s average total loss 0.00142
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+[eval] total_loss 0.01999
+[eval] cost_sensitive_loss 0.16000
+[eval] accuracy_0 97.90
+[eval] precision_0 7.41
+[eval] f1_0 8.51
+[eval] recall_0 10.00
+[eval] auc_0 54.38
+[eval] accuracy_opt 98.97
+[eval] precision_opt 40.00
+[eval] f1_opt 16.00
+[eval] recall_opt 10.00
+[eval] auc_opt 54.93
+[eval] accuracy_1 99.02
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 50.00
+[eval] n_data_in_strip 71
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 64/99 step-time 264.41s average total loss 0.00131
+[eval] total_loss 0.03886
+[eval] cost_sensitive_loss 0.81006
+[eval] accuracy_0 91.31
+[eval] precision_0 3.53
+[eval] f1_0 6.32
+[eval] recall_0 30.00
+[eval] auc_0 60.96
+[eval] accuracy_opt 92.43
+[eval] precision_opt 4.08
+[eval] f1_opt 7.19
+[eval] recall_opt 30.00
+[eval] auc_opt 61.52
+[eval] accuracy_1 98.97
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 49.98
+[eval] n_data_in_strip 200
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 65/99 step-time 264.41s average total loss 0.00139
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+[eval] total_loss 0.02588
+[eval] cost_sensitive_loss 0.94915
+[eval] accuracy_0 94.43
+[eval] precision_0 3.92
+[eval] f1_0 6.56
+[eval] recall_0 20.00
+[eval] auc_0 57.58
+[eval] accuracy_opt 94.48
+[eval] precision_opt 3.96
+[eval] f1_opt 6.61
+[eval] recall_opt 20.00
+[eval] auc_opt 57.61
+[eval] accuracy_1 99.02
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 50.00
+[eval] n_data_in_strip 138
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 66/99 step-time 266.38s average total loss 0.00151
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+[eval] total_loss 0.01865
+[eval] cost_sensitive_loss 0.51111
+[eval] accuracy_0 97.85
+[eval] precision_0 7.14
+[eval] f1_0 8.33
+[eval] recall_0 10.00
+[eval] auc_0 54.36
+[eval] accuracy_opt 98.63
+[eval] precision_opt 16.67
+[eval] f1_opt 12.50
+[eval] recall_opt 10.00
+[eval] auc_opt 54.75
+[eval] accuracy_1 99.02
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 50.00
+[eval] n_data_in_strip 71
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 67/99 step-time 264.08s average total loss 0.00147
+[eval] total_loss 0.03074
+[eval] cost_sensitive_loss 0.62810
+[eval] accuracy_0 94.34
+[eval] precision_0 4.72
+[eval] f1_0 7.94
+[eval] recall_0 25.00
+[eval] auc_0 60.01
+[eval] accuracy_opt 95.90
+[eval] precision_opt 6.76
+[eval] f1_opt 10.64
+[eval] recall_opt 25.00
+[eval] auc_opt 60.80
+[eval] accuracy_1 99.12
+[eval] precision_1 100.00
+[eval] f1_1 18.18
+[eval] recall_1 10.00
+[eval] auc_1 55.00
+[eval] n_data_in_strip 138
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 68/99 step-time 263.93s average total loss 0.00137
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+[eval] total_loss 0.04646
+[eval] cost_sensitive_loss 0.62195
+[eval] accuracy_0 92.29
+[eval] precision_0 4.00
+[eval] f1_0 7.06
+[eval] recall_0 30.00
+[eval] auc_0 61.45
+[eval] accuracy_opt 94.53
+[eval] precision_opt 5.77
+[eval] f1_opt 9.68
+[eval] recall_opt 30.00
+[eval] auc_opt 62.58
+[eval] accuracy_1 99.02
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 50.00
+[eval] n_data_in_strip 185
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 69/99 step-time 263.65s average total loss 0.00136
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+[eval] total_loss 0.03894
+[eval] cost_sensitive_loss 0.65179
+[eval] accuracy_0 94.82
+[eval] precision_0 5.21
+[eval] f1_0 8.62
+[eval] recall_0 25.00
+[eval] auc_0 60.26
+[eval] accuracy_opt 95.80
+[eval] precision_opt 6.58
+[eval] f1_opt 10.42
+[eval] recall_opt 25.00
+[eval] auc_opt 60.75
+[eval] accuracy_1 99.02
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 50.00
+[eval] n_data_in_strip 137
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 70/99 step-time 265.91s average total loss 0.00137
+[eval] total_loss 0.01955
+[eval] cost_sensitive_loss 0.65000
+[eval] accuracy_0 98.93
+[eval] precision_0 33.33
+[eval] f1_0 15.38
+[eval] recall_0 10.00
+[eval] auc_0 54.90
+[eval] accuracy_opt 98.93
+[eval] precision_opt 33.33
+[eval] f1_opt 15.38
+[eval] recall_opt 10.00
+[eval] auc_opt 54.90
+[eval] accuracy_1 99.12
+[eval] precision_1 100.00
+[eval] f1_1 18.18
+[eval] recall_1 10.00
+[eval] auc_1 55.00
+[eval] n_data_in_strip 35
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 71/99 step-time 263.24s average total loss 0.00141
+[eval] total_loss 0.02013
+[eval] cost_sensitive_loss 0.07143
+[eval] accuracy_0 98.83
+[eval] precision_0 25.00
+[eval] f1_0 14.29
+[eval] recall_0 10.00
+[eval] auc_0 54.85
+[eval] accuracy_opt 99.07
+[eval] precision_opt 66.67
+[eval] f1_opt 17.39
+[eval] recall_opt 10.00
+[eval] auc_opt 54.98
+[eval] accuracy_1 99.12
+[eval] precision_1 100.00
+[eval] f1_1 18.18
+[eval] recall_1 10.00
+[eval] auc_1 55.00
+[eval] n_data_in_strip 43
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 72/99 step-time 263.36s average total loss 0.00126
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+[eval] total_loss 0.02254
+[eval] cost_sensitive_loss 0.74380
+[eval] accuracy_0 93.90
+[eval] precision_0 2.70
+[eval] f1_0 4.58
+[eval] recall_0 15.00
+[eval] auc_0 54.84
+[eval] accuracy_opt 95.21
+[eval] precision_opt 3.57
+[eval] f1_opt 5.77
+[eval] recall_opt 15.00
+[eval] auc_opt 55.50
+[eval] accuracy_1 99.02
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 50.00
+[eval] n_data_in_strip 139
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 73/99 step-time 265.84s average total loss 0.00133
+[eval] total_loss 0.01962
+[eval] cost_sensitive_loss 0.06667
+[eval] accuracy_0 97.90
+[eval] precision_0 7.41
+[eval] f1_0 8.51
+[eval] recall_0 10.00
+[eval] auc_0 54.38
+[eval] accuracy_opt 98.97
+[eval] precision_opt 40.00
+[eval] f1_opt 16.00
+[eval] recall_opt 10.00
+[eval] auc_opt 54.93
+[eval] accuracy_1 99.12
+[eval] precision_1 100.00
+[eval] f1_1 18.18
+[eval] recall_1 10.00
+[eval] auc_1 55.00
+[eval] n_data_in_strip 60
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 74/99 step-time 263.47s average total loss 0.00142
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+[eval] total_loss 0.02185
+[eval] cost_sensitive_loss 0.21739
+[eval] accuracy_0 99.02
+[eval] precision_0 50.00
+[eval] f1_0 16.67
+[eval] recall_0 10.00
+[eval] auc_0 54.95
+[eval] accuracy_opt 99.07
+[eval] precision_opt 66.67
+[eval] f1_opt 17.39
+[eval] recall_opt 10.00
+[eval] auc_opt 54.98
+[eval] accuracy_1 99.02
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 50.00
+[eval] n_data_in_strip 41
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 75/99 step-time 265.60s average total loss 0.00162
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+[eval] total_loss 0.02123
+[eval] cost_sensitive_loss 0.42683
+[eval] accuracy_0 96.34
+[eval] precision_0 4.92
+[eval] f1_0 7.41
+[eval] recall_0 15.00
+[eval] auc_0 56.07
+[eval] accuracy_opt 97.95
+[eval] precision_opt 10.71
+[eval] f1_opt 12.50
+[eval] recall_opt 15.00
+[eval] auc_opt 56.88
+[eval] accuracy_1 99.02
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 50.00
+[eval] n_data_in_strip 106
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 76/99 step-time 266.48s average total loss 0.00131
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+[eval] total_loss 0.01873
+[eval] cost_sensitive_loss 0.80000
+[eval] accuracy_0 98.49
+[eval] precision_0 13.33
+[eval] f1_0 11.43
+[eval] recall_0 10.00
+[eval] auc_0 54.68
+[eval] accuracy_opt 98.58
+[eval] precision_opt 15.38
+[eval] f1_opt 12.12
+[eval] recall_opt 10.00
+[eval] auc_opt 54.73
+[eval] accuracy_1 99.02
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 50.00
+[eval] n_data_in_strip 46
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 77/99 step-time 263.47s average total loss 0.00128
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+[eval] total_loss 0.01791
+[eval] cost_sensitive_loss 0.00000
+[eval] accuracy_0 98.73
+[eval] precision_0 20.00
+[eval] f1_0 13.33
+[eval] recall_0 10.00
+[eval] auc_0 54.80
+[eval] accuracy_opt 99.12
+[eval] precision_opt 100.00
+[eval] f1_opt 18.18
+[eval] recall_opt 10.00
+[eval] auc_opt 55.00
+[eval] accuracy_1 99.02
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 50.00
+[eval] n_data_in_strip 40
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 78/99 step-time 266.34s average total loss 0.00116
+[eval] total_loss 0.02828
+[eval] cost_sensitive_loss 0.95556
+[eval] accuracy_0 93.46
+[eval] precision_0 4.76
+[eval] f1_0 8.22
+[eval] recall_0 30.00
+[eval] auc_0 62.04
+[eval] accuracy_opt 93.60
+[eval] precision_opt 4.88
+[eval] f1_opt 8.39
+[eval] recall_opt 30.00
+[eval] auc_opt 62.12
+[eval] accuracy_1 99.12
+[eval] precision_1 100.00
+[eval] f1_1 18.18
+[eval] recall_1 10.00
+[eval] auc_1 55.00
+[eval] n_data_in_strip 151
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 79/99 step-time 263.45s average total loss 0.00109
+[eval] total_loss 0.02541
+[eval] cost_sensitive_loss 0.75385
+[eval] accuracy_0 93.65
+[eval] precision_0 4.92
+[eval] f1_0 8.45
+[eval] recall_0 30.00
+[eval] auc_0 62.14
+[eval] accuracy_opt 94.78
+[eval] precision_opt 6.06
+[eval] f1_opt 10.08
+[eval] recall_opt 30.00
+[eval] auc_opt 62.71
+[eval] accuracy_1 99.12
+[eval] precision_1 100.00
+[eval] f1_1 18.18
+[eval] recall_1 10.00
+[eval] auc_1 55.00
+[eval] n_data_in_strip 144
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 80/99 step-time 263.53s average total loss 0.00125
+[eval] total_loss 0.02789
+[eval] cost_sensitive_loss 0.79433
+[eval] accuracy_0 93.31
+[eval] precision_0 3.94
+[eval] f1_0 6.80
+[eval] recall_0 25.00
+[eval] auc_0 59.49
+[eval] accuracy_opt 94.34
+[eval] precision_opt 4.72
+[eval] f1_opt 7.94
+[eval] recall_opt 25.00
+[eval] auc_opt 60.01
+[eval] accuracy_1 99.12
+[eval] precision_1 100.00
+[eval] f1_1 18.18
+[eval] recall_1 10.00
+[eval] auc_1 55.00
+[eval] n_data_in_strip 159
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 81/99 step-time 265.51s average total loss 0.00137
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+[eval] total_loss 0.01941
+[eval] cost_sensitive_loss 0.20833
+[eval] accuracy_0 98.93
+[eval] precision_0 33.33
+[eval] f1_0 15.38
+[eval] recall_0 10.00
+[eval] auc_0 54.90
+[eval] accuracy_opt 99.07
+[eval] precision_opt 66.67
+[eval] f1_opt 17.39
+[eval] recall_opt 10.00
+[eval] auc_opt 54.98
+[eval] accuracy_1 99.02
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 50.00
+[eval] n_data_in_strip 44
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 82/99 step-time 262.36s average total loss 0.00143
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+[eval] total_loss 0.01788
+[eval] cost_sensitive_loss 0.00000
+[eval] accuracy_0 97.31
+[eval] precision_0 5.13
+[eval] f1_0 6.78
+[eval] recall_0 10.00
+[eval] auc_0 54.09
+[eval] accuracy_opt 99.12
+[eval] precision_opt 100.00
+[eval] f1_opt 18.18
+[eval] recall_opt 10.00
+[eval] auc_opt 55.00
+[eval] accuracy_1 99.02
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 50.00
+[eval] n_data_in_strip 73
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 83/99 step-time 264.06s average total loss 0.00129
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+[eval] total_loss 0.03023
+[eval] cost_sensitive_loss 0.84577
+[eval] accuracy_0 90.28
+[eval] precision_0 2.14
+[eval] f1_0 3.86
+[eval] recall_0 20.00
+[eval] auc_0 55.49
+[eval] accuracy_opt 91.55
+[eval] precision_opt 2.48
+[eval] f1_opt 4.42
+[eval] recall_opt 20.00
+[eval] auc_opt 56.13
+[eval] accuracy_1 99.02
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 50.00
+[eval] n_data_in_strip 220
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 84/99 step-time 263.31s average total loss 0.00156
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+[eval] total_loss 0.01678
+[eval] cost_sensitive_loss 0.96429
+[eval] accuracy_0 98.83
+[eval] precision_0 25.00
+[eval] f1_0 14.29
+[eval] recall_0 10.00
+[eval] auc_0 54.85
+[eval] accuracy_opt 98.83
+[eval] precision_opt 25.00
+[eval] f1_opt 14.29
+[eval] recall_opt 10.00
+[eval] auc_opt 54.85
+[eval] accuracy_1 99.02
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 50.00
+[eval] n_data_in_strip 46
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 85/99 step-time 263.33s average total loss 0.00121
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+[eval] total_loss 0.02312
+[eval] cost_sensitive_loss 0.92982
+[eval] accuracy_0 94.48
+[eval] precision_0 4.85
+[eval] f1_0 8.13
+[eval] recall_0 25.00
+[eval] auc_0 60.08
+[eval] accuracy_opt 94.82
+[eval] precision_opt 5.21
+[eval] f1_opt 8.62
+[eval] recall_opt 25.00
+[eval] auc_opt 60.26
+[eval] accuracy_1 99.02
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 50.00
+[eval] n_data_in_strip 132
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 86/99 step-time 263.25s average total loss 0.00125
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+[eval] total_loss 0.03188
+[eval] cost_sensitive_loss 0.74026
+[eval] accuracy_0 92.53
+[eval] precision_0 4.14
+[eval] f1_0 7.27
+[eval] recall_0 30.00
+[eval] auc_0 61.57
+[eval] accuracy_opt 94.09
+[eval] precision_opt 5.31
+[eval] f1_opt 9.02
+[eval] recall_opt 30.00
+[eval] auc_opt 62.36
+[eval] accuracy_1 99.02
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 50.00
+[eval] n_data_in_strip 176
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 87/99 step-time 264.58s average total loss 0.00129
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+[eval] total_loss 0.01752
+[eval] cost_sensitive_loss 0.19608
+[eval] accuracy_0 97.46
+[eval] precision_0 5.56
+[eval] f1_0 7.14
+[eval] recall_0 10.00
+[eval] auc_0 54.16
+[eval] accuracy_opt 98.83
+[eval] precision_opt 25.00
+[eval] f1_opt 14.29
+[eval] recall_opt 10.00
+[eval] auc_opt 54.85
+[eval] accuracy_1 99.02
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 50.00
+[eval] n_data_in_strip 66
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 88/99 step-time 267.18s average total loss 0.00130
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+[eval] total_loss 0.01813
+[eval] cost_sensitive_loss 0.02564
+[eval] accuracy_0 98.10
+[eval] precision_0 8.70
+[eval] f1_0 9.30
+[eval] recall_0 10.00
+[eval] auc_0 54.48
+[eval] accuracy_opt 99.12
+[eval] precision_opt 100.00
+[eval] f1_opt 18.18
+[eval] recall_opt 10.00
+[eval] auc_opt 55.00
+[eval] accuracy_1 99.02
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 50.00
+[eval] n_data_in_strip 58
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 89/99 step-time 282.96s average total loss 0.00127
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+[eval] total_loss 0.01794
+[eval] cost_sensitive_loss 0.12903
+[eval] accuracy_0 98.44
+[eval] precision_0 12.50
+[eval] f1_0 11.11
+[eval] recall_0 10.00
+[eval] auc_0 54.65
+[eval] accuracy_opt 99.07
+[eval] precision_opt 66.67
+[eval] f1_opt 17.39
+[eval] recall_opt 10.00
+[eval] auc_opt 54.98
+[eval] accuracy_1 99.02
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 50.00
+[eval] n_data_in_strip 47
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 90/99 step-time 279.83s average total loss 0.00122
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+[eval] total_loss 0.02159
+[eval] cost_sensitive_loss 0.41860
+[eval] accuracy_0 93.65
+[eval] precision_0 2.59
+[eval] f1_0 4.41
+[eval] recall_0 15.00
+[eval] auc_0 54.71
+[eval] accuracy_opt 96.78
+[eval] precision_opt 5.77
+[eval] f1_opt 8.33
+[eval] recall_opt 15.00
+[eval] auc_opt 56.29
+[eval] accuracy_1 99.02
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 50.00
+[eval] n_data_in_strip 143
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 91/99 step-time 270.58s average total loss 0.00106
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+[eval] total_loss 0.02177
+[eval] cost_sensitive_loss 0.29358
+[eval] accuracy_0 94.38
+[eval] precision_0 2.97
+[eval] f1_0 4.96
+[eval] recall_0 15.00
+[eval] auc_0 55.08
+[eval] accuracy_opt 97.75
+[eval] precision_opt 9.38
+[eval] f1_opt 11.54
+[eval] recall_opt 15.00
+[eval] auc_opt 56.79
+[eval] accuracy_1 99.02
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 50.00
+[eval] n_data_in_strip 124
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 92/99 step-time 263.83s average total loss 0.00115
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+[eval] total_loss 0.02465
+[eval] cost_sensitive_loss 0.18310
+[eval] accuracy_0 92.97
+[eval] precision_0 2.31
+[eval] f1_0 4.00
+[eval] recall_0 15.00
+[eval] auc_0 54.37
+[eval] accuracy_opt 98.10
+[eval] precision_opt 12.00
+[eval] f1_opt 13.33
+[eval] recall_opt 15.00
+[eval] auc_opt 56.96
+[eval] accuracy_1 99.02
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 50.00
+[eval] n_data_in_strip 159
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 93/99 step-time 271.67s average total loss 0.00130
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+[eval] total_loss 0.01929
+[eval] cost_sensitive_loss 0.78947
+[eval] accuracy_0 98.14
+[eval] precision_0 9.09
+[eval] f1_0 9.52
+[eval] recall_0 10.00
+[eval] auc_0 54.51
+[eval] accuracy_opt 98.44
+[eval] precision_opt 12.50
+[eval] f1_opt 11.11
+[eval] recall_opt 10.00
+[eval] auc_opt 54.65
+[eval] accuracy_1 99.02
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 50.00
+[eval] n_data_in_strip 57
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 94/99 step-time 270.65s average total loss 0.00125
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+[eval] total_loss 0.01648
+[eval] cost_sensitive_loss 0.00000
+[eval] accuracy_0 97.51
+[eval] precision_0 5.71
+[eval] f1_0 7.27
+[eval] recall_0 10.00
+[eval] auc_0 54.19
+[eval] accuracy_opt 99.12
+[eval] precision_opt 100.00
+[eval] f1_opt 18.18
+[eval] recall_opt 10.00
+[eval] auc_opt 55.00
+[eval] accuracy_1 99.02
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 50.00
+[eval] n_data_in_strip 60
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 95/99 step-time 265.21s average total loss 0.00110
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+[eval] total_loss 0.01750
+[eval] cost_sensitive_loss 0.02041
+[eval] accuracy_0 97.41
+[eval] precision_0 5.41
+[eval] f1_0 7.02
+[eval] recall_0 10.00
+[eval] auc_0 54.14
+[eval] accuracy_opt 99.12
+[eval] precision_opt 100.00
+[eval] f1_opt 18.18
+[eval] recall_opt 10.00
+[eval] auc_opt 55.00
+[eval] accuracy_1 99.02
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 50.00
+[eval] n_data_in_strip 63
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 96/99 step-time 264.54s average total loss 0.00148
+[eval] total_loss 0.04006
+[eval] cost_sensitive_loss 0.55895
+[eval] accuracy_0 89.16
+[eval] precision_0 2.80
+[eval] f1_0 5.13
+[eval] recall_0 30.00
+[eval] auc_0 59.87
+[eval] accuracy_opt 93.36
+[eval] precision_opt 4.69
+[eval] f1_opt 8.11
+[eval] recall_opt 30.00
+[eval] auc_opt 61.99
+[eval] accuracy_1 99.12
+[eval] precision_1 100.00
+[eval] f1_1 18.18
+[eval] recall_1 10.00
+[eval] auc_1 55.00
+[eval] n_data_in_strip 252
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 97/99 step-time 264.18s average total loss 0.00132
+[eval] total_loss 0.02931
+[eval] cost_sensitive_loss 0.77869
+[eval] accuracy_0 94.14
+[eval] precision_0 4.55
+[eval] f1_0 7.69
+[eval] recall_0 25.00
+[eval] auc_0 59.91
+[eval] accuracy_opt 95.17
+[eval] precision_opt 5.62
+[eval] f1_opt 9.17
+[eval] recall_opt 25.00
+[eval] auc_opt 60.43
+[eval] accuracy_1 99.12
+[eval] precision_1 100.00
+[eval] f1_1 18.18
+[eval] recall_1 10.00
+[eval] auc_1 55.00
+[eval] n_data_in_strip 141
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 98/99 step-time 264.37s average total loss 0.00139
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+[eval] total_loss 0.01884
+[eval] cost_sensitive_loss 0.67416
+[eval] accuracy_0 95.61
+[eval] precision_0 3.95
+[eval] f1_0 6.25
+[eval] recall_0 15.00
+[eval] auc_0 55.70
+[eval] accuracy_opt 96.92
+[eval] precision_opt 6.12
+[eval] f1_opt 8.70
+[eval] recall_opt 15.00
+[eval] auc_opt 56.37
+[eval] accuracy_1 99.02
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 50.00
+[eval] n_data_in_strip 104
+-----------------------------------------------------
+Processed 100.00% of mini-batches
+
+global step 99/99 step-time 263.69s average total loss 0.00133
+C:\Users\Gillig\anaconda3\envs\tensorflow-1.5.0\lib\site-packages\sklearn\metrics\_classification.py:1221: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, msg_start, len(result))
+[eval] total_loss 0.02108
+[eval] cost_sensitive_loss 0.71910
+[eval] accuracy_0 95.85
+[eval] precision_0 2.90
+[eval] f1_0 4.49
+[eval] recall_0 10.00
+[eval] auc_0 53.35
+[eval] accuracy_opt 96.53
+[eval] precision_opt 3.64
+[eval] f1_opt 5.33
+[eval] recall_opt 10.00
+[eval] auc_opt 53.69
+[eval] accuracy_1 99.02
+[eval] precision_1 0.00
+[eval] f1_1 0.00
+[eval] recall_1 0.00
+[eval] auc_1 50.00
+[eval] n_data_in_strip 108
+-----------------------------------------------------
+Finish training process.

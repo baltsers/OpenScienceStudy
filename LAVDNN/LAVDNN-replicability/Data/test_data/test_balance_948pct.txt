@@ -1,0 +1,29 @@
+(lavdnn2) PS C:\Users\Gillig\LAVDNN-reproducibility\Code> python .\Predict_Vul.py ..\Data\test_data\9_project_8082+197.txt
+Using CNTK backend
+Selected GPU[0] GeForce RTX 2070 with Max-Q Design as the process wide default device.
+Predict vulnerable functions...
+8237/8237 [==============================] - 37s 4ms/step
+> c:\users\gillig\lavdnn-reproducibility\code\predict_vul.py(66)<module>()
+-> for i in range(1,len(preds)):
+(Pdb) preds
+array([[0.09010845, 0.8976325 ],
+       [0.08689696, 0.8992811 ],
+       [0.07977244, 0.922126  ],
+       ...,
+       [0.30334857, 0.66911364],
+       [0.1407959 , 0.8317329 ],
+       [0.43857497, 0.4915934 ]], dtype=float32)
+(Pdb) c
+> c:\users\gillig\lavdnn-reproducibility\code\predict_vul.py(80)<module>()
+-> print("------------------------------------------------------------")
+(Pdb) TP
+7
+(Pdb) FP
+36
+(Pdb) TN
+8046
+(Pdb) FN
+147
+(Pdb) c
+----------------------
+F1 0.07106598984771573

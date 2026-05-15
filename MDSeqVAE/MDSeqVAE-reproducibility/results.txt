@@ -1,0 +1,1349 @@
+2020-12-09 01:05:57.839778: I tensorflow/stream_executor/platform/default/dso_loader.cc:44] Successfully opened dynamic library cudart64_100.dll
+non-resource variables are not supported in the long term
+List parameters{
+        OutName: txtLog/z4096_WU010_Lr0_0005VAEWSKL101ubuntu.txt
+        batch_size: 64
+        data_size: full_dataset
+        datetime: 2020-9-12-1-6-1
+        display_step: 1
+        gamma_init: 0.25
+        global_step: <tf.Variable 'global_step:0' shape=() dtype=int32_ref>
+        gradient_and_value: []
+        important_notes: Bi-rnn 2 layer(s) (64,128) GRUCell + MM-OCSVM + tune gamma=0.25
+        lamda_l2: 0.01
+        learning_rate: 0.0001
+        list_str_variables: OrderedDict()
+        logging_path: log
+        max_gradient_norm: 5.0
+        n_hidden_gener_1: 500
+        n_hidden_gener_2: 500
+        n_hidden_recog_1: 500
+        n_hidden_recog_2: 500
+        n_z: 4096
+        num_classes: 2
+        num_hidden: 256
+        num_input: 50
+        num_random_features: 1024
+        num_train_steps: 100
+        optimizer: adam
+        running_mode: 1
+        trade_off: 64
+        train_gamma: False
+        vocab_assembly_size: 256
+        wp01: 0.00025
+        wpz: 0.007
+        wrecon: 0.08
+        wsvm: 2.0
+}
+Start training process.
+-----------------------------------------------------
+['32-ubuntu', '64-ubuntu']
+WARNING:tensorflow:From .\MDCWS.py:208: GRUCell.__init__ (from tensorflow.python.ops.rnn_cell_impl) is deprecated and will be removed in a future version.
+Instructions for updating:
+This class is equivalent as tf.keras.layers.GRUCell, and will be replaced by that in Tensorflow 2.0.
+WARNING:tensorflow:From .\MDCWS.py:212: dynamic_rnn (from tensorflow.python.ops.rnn) is deprecated and will be removed in a future version.
+Instructions for updating:
+Please use `keras.layers.RNN(cell)`, which is equivalent to this API
+Create the model with fresh parameters
+2020-12-09 01:07:31.052275: I tensorflow/stream_executor/platform/default/dso_loader.cc:44] Successfully opened dynamic library cublas64_100.dll
+global step 0/99 step-time 75.61s average loss 29.01917 acc 0.50 pre 0.50 f1 0.66 rec 0.98 auc 0.50
+eval: accuracy_svm 51.35
+eval: precision_svm 51.31
+eval: f1_svm 67.83
+eval: recall_svm 100.00
+eval: roc_auc_svm 50.07
+-----------------------------------------------------
+test: accuracy_svm 50.78
+test: precision_svm 50.68
+test: f1_svm 67.23
+test: recall_svm 99.86
+test: roc_auc_svm 50.22
+-----------------------------------------------------
+global step 1/99 step-time 72.03s average loss 26.14286 acc 0.50 pre 0.50 f1 0.66 rec 0.98 auc 0.50
+eval: accuracy_svm 51.21
+eval: precision_svm 51.25
+eval: f1_svm 67.67
+eval: recall_svm 99.58
+eval: roc_auc_svm 49.94
+-----------------------------------------------------
+test: accuracy_svm 50.43
+test: precision_svm 50.50
+test: f1_svm 67.04
+test: recall_svm 99.72
+test: roc_auc_svm 49.86
+-----------------------------------------------------
+global step 2/99 step-time 71.06s average loss 24.63462 acc 0.50 pre 0.50 f1 0.66 rec 0.97 auc 0.50
+eval: accuracy_svm 51.28
+eval: precision_svm 51.28
+eval: f1_svm 67.79
+eval: recall_svm 100.00
+eval: roc_auc_svm 50.00
+-----------------------------------------------------
+test: accuracy_svm 50.64
+test: precision_svm 50.60
+test: f1_svm 67.20
+test: recall_svm 100.00
+test: roc_auc_svm 50.07
+-----------------------------------------------------
+global step 3/99 step-time 70.56s average loss 21.88313 acc 0.50 pre 0.50 f1 0.66 rec 0.99 auc 0.50
+eval: accuracy_svm 52.06
+eval: precision_svm 51.70
+eval: f1_svm 67.96
+eval: recall_svm 99.17
+eval: roc_auc_svm 50.82
+-----------------------------------------------------
+test: accuracy_svm 50.14
+test: precision_svm 50.37
+test: f1_svm 66.12
+test: recall_svm 96.21
+test: roc_auc_svm 49.61
+-----------------------------------------------------
+global step 4/99 step-time 70.75s average loss 19.85142 acc 0.50 pre 0.50 f1 0.66 rec 0.99 auc 0.50
+eval: accuracy_svm 51.42
+eval: precision_svm 51.36
+eval: f1_svm 67.71
+eval: recall_svm 99.31
+eval: roc_auc_svm 50.16
+-----------------------------------------------------
+test: accuracy_svm 50.28
+test: precision_svm 50.43
+test: f1_svm 66.89
+test: recall_svm 99.30
+test: roc_auc_svm 49.72
+-----------------------------------------------------
+global step 5/99 step-time 70.25s average loss 18.30790 acc 0.50 pre 0.50 f1 0.66 rec 0.98 auc 0.50
+eval: accuracy_svm 51.42
+eval: precision_svm 51.39
+eval: f1_svm 67.30
+eval: recall_svm 97.51
+eval: roc_auc_svm 50.21
+-----------------------------------------------------
+test: accuracy_svm 50.28
+test: precision_svm 50.44
+test: f1_svm 66.35
+test: recall_svm 96.91
+test: roc_auc_svm 49.75
+-----------------------------------------------------
+global step 6/99 step-time 70.14s average loss 16.92364 acc 0.53 pre 0.52 f1 0.66 rec 0.92 auc 0.53
+eval: accuracy_svm 55.54
+eval: precision_svm 54.37
+eval: f1_svm 65.60
+eval: recall_svm 82.69
+eval: roc_auc_svm 54.83
+-----------------------------------------------------
+test: accuracy_svm 58.24
+test: precision_svm 55.47
+test: f1_svm 68.15
+test: recall_svm 88.34
+test: roc_auc_svm 57.89
+-----------------------------------------------------
+global step 7/99 step-time 69.78s average loss 15.75618 acc 0.55 pre 0.53 f1 0.67 rec 0.93 auc 0.55
+eval: accuracy_svm 51.35
+eval: precision_svm 51.32
+eval: f1_svm 67.80
+eval: recall_svm 99.86
+eval: roc_auc_svm 50.08
+-----------------------------------------------------
+test: accuracy_svm 51.07
+test: precision_svm 50.82
+test: f1_svm 67.36
+test: recall_svm 99.86
+test: roc_auc_svm 50.50
+-----------------------------------------------------
+global step 8/99 step-time 71.48s average loss 14.81060 acc 0.58 pre 0.55 f1 0.68 rec 0.89 auc 0.58
+eval: accuracy_svm 56.25
+eval: precision_svm 54.28
+eval: f1_svm 68.57
+eval: recall_svm 93.07
+eval: roc_auc_svm 55.28
+-----------------------------------------------------
+test: accuracy_svm 55.61
+test: precision_svm 53.47
+test: f1_svm 68.23
+test: recall_svm 94.24
+test: roc_auc_svm 55.17
+-----------------------------------------------------
+global step 9/99 step-time 71.86s average loss 13.90470 acc 0.59 pre 0.56 f1 0.68 rec 0.88 auc 0.59
+eval: accuracy_svm 59.66
+eval: precision_svm 57.10
+eval: f1_svm 68.55
+eval: recall_svm 85.73
+eval: roc_auc_svm 58.97
+-----------------------------------------------------
+test: accuracy_svm 61.43
+test: precision_svm 57.86
+test: f1_svm 69.61
+test: recall_svm 87.36
+test: roc_auc_svm 61.14
+-----------------------------------------------------
+global step 10/99 step-time 69.73s average loss 12.99401 acc 0.60 pre 0.56 f1 0.69 rec 0.89 auc 0.60
+eval: accuracy_svm 60.51
+eval: precision_svm 57.46
+eval: f1_svm 69.68
+eval: recall_svm 88.50
+eval: roc_auc_svm 59.78
+-----------------------------------------------------
+test: accuracy_svm 62.64
+test: precision_svm 58.52
+test: f1_svm 70.84
+test: recall_svm 89.75
+test: roc_auc_svm 62.33
+-----------------------------------------------------
+global step 11/99 step-time 69.81s average loss 11.81669 acc 0.64 pre 0.59 f1 0.71 rec 0.88 auc 0.64
+eval: accuracy_svm 63.42
+eval: precision_svm 60.04
+eval: f1_svm 70.62
+eval: recall_svm 85.73
+eval: roc_auc_svm 62.84
+-----------------------------------------------------
+test: accuracy_svm 65.62
+test: precision_svm 61.26
+test: f1_svm 71.93
+test: recall_svm 87.08
+test: roc_auc_svm 65.38
+-----------------------------------------------------
+global step 12/99 step-time 70.06s average loss 10.78886 acc 0.67 pre 0.62 f1 0.72 rec 0.87 auc 0.67
+eval: accuracy_svm 67.12
+eval: precision_svm 63.56
+eval: f1_svm 72.39
+eval: recall_svm 84.07
+eval: roc_auc_svm 66.67
+-----------------------------------------------------
+test: accuracy_svm 70.03
+test: precision_svm 65.69
+test: f1_svm 74.21
+test: recall_svm 85.25
+test: roc_auc_svm 69.85
+-----------------------------------------------------
+global step 13/99 step-time 69.75s average loss 9.83142 acc 0.70 pre 0.65 f1 0.74 rec 0.86 auc 0.70
+eval: accuracy_svm 70.81
+eval: precision_svm 68.67
+eval: f1_svm 73.57
+eval: recall_svm 79.22
+eval: roc_auc_svm 70.59
+-----------------------------------------------------
+test: accuracy_svm 71.24
+test: precision_svm 68.88
+test: f1_svm 73.44
+test: recall_svm 78.65
+test: roc_auc_svm 71.15
+-----------------------------------------------------
+global step 14/99 step-time 69.86s average loss 9.21661 acc 0.72 pre 0.67 f1 0.75 rec 0.86 auc 0.72
+eval: accuracy_svm 68.82
+eval: precision_svm 64.28
+eval: f1_svm 74.37
+eval: recall_svm 88.23
+eval: roc_auc_svm 68.31
+-----------------------------------------------------
+test: accuracy_svm 71.45
+test: precision_svm 66.45
+test: f1_svm 75.70
+test: recall_svm 87.92
+test: roc_auc_svm 71.26
+-----------------------------------------------------
+global step 15/99 step-time 70.19s average loss 8.52561 acc 0.73 pre 0.68 f1 0.76 rec 0.87 auc 0.73
+eval: accuracy_svm 72.23
+eval: precision_svm 68.57
+eval: f1_svm 75.76
+eval: recall_svm 84.63
+eval: roc_auc_svm 71.90
+-----------------------------------------------------
+test: accuracy_svm 71.73
+test: precision_svm 67.96
+test: f1_svm 74.91
+test: recall_svm 83.43
+test: roc_auc_svm 71.60
+-----------------------------------------------------
+global step 16/99 step-time 69.86s average loss 8.15004 acc 0.73 pre 0.68 f1 0.76 rec 0.88 auc 0.73
+eval: accuracy_svm 73.30
+eval: precision_svm 68.85
+eval: f1_svm 77.07
+eval: recall_svm 87.53
+eval: roc_auc_svm 72.92
+-----------------------------------------------------
+test: accuracy_svm 72.37
+test: precision_svm 67.88
+test: f1_svm 75.91
+test: recall_svm 86.10
+test: roc_auc_svm 72.21
+-----------------------------------------------------
+global step 17/99 step-time 70.03s average loss 7.64998 acc 0.74 pre 0.68 f1 0.77 rec 0.89 auc 0.74
+eval: accuracy_svm 74.79
+eval: precision_svm 73.56
+eval: f1_svm 76.35
+eval: recall_svm 79.36
+eval: roc_auc_svm 74.67
+-----------------------------------------------------
+test: accuracy_svm 74.86
+test: precision_svm 73.13
+test: f1_svm 76.18
+test: recall_svm 79.49
+test: roc_auc_svm 74.80
+-----------------------------------------------------
+global step 18/99 step-time 70.03s average loss 7.25230 acc 0.74 pre 0.69 f1 0.78 rec 0.90 auc 0.74
+eval: accuracy_svm 74.01
+eval: precision_svm 70.00
+eval: f1_svm 77.30
+eval: recall_svm 86.29
+eval: roc_auc_svm 73.68
+-----------------------------------------------------
+test: accuracy_svm 73.93
+test: precision_svm 69.62
+test: f1_svm 76.93
+test: recall_svm 85.96
+test: roc_auc_svm 73.80
+-----------------------------------------------------
+global step 19/99 step-time 69.98s average loss 6.94972 acc 0.76 pre 0.71 f1 0.79 rec 0.88 auc 0.76
+eval: accuracy_svm 73.86
+eval: precision_svm 74.65
+eval: f1_svm 74.44
+eval: recall_svm 74.24
+eval: roc_auc_svm 73.85
+-----------------------------------------------------
+test: accuracy_svm 77.20
+test: precision_svm 77.57
+test: f1_svm 77.41
+test: recall_svm 77.25
+test: roc_auc_svm 77.20
+-----------------------------------------------------
+global step 20/99 step-time 74.78s average loss 6.56139 acc 0.76 pre 0.71 f1 0.79 rec 0.89 auc 0.76
+eval: accuracy_svm 73.30
+eval: precision_svm 68.06
+eval: f1_svm 77.62
+eval: recall_svm 90.30
+eval: roc_auc_svm 72.85
+-----------------------------------------------------
+test: accuracy_svm 75.21
+test: precision_svm 69.58
+test: f1_svm 78.71
+test: recall_svm 90.59
+test: roc_auc_svm 75.04
+-----------------------------------------------------
+global step 21/99 step-time 71.52s average loss 6.25775 acc 0.77 pre 0.72 f1 0.79 rec 0.89 auc 0.77
+eval: accuracy_svm 74.57
+eval: precision_svm 71.16
+eval: f1_svm 77.37
+eval: recall_svm 84.76
+eval: roc_auc_svm 74.31
+-----------------------------------------------------
+test: accuracy_svm 76.56
+test: precision_svm 72.58
+test: f1_svm 78.82
+test: recall_svm 86.24
+test: roc_auc_svm 76.45
+-----------------------------------------------------
+global step 22/99 step-time 69.94s average loss 5.88988 acc 0.77 pre 0.71 f1 0.80 rec 0.91 auc 0.77
+eval: accuracy_svm 76.56
+eval: precision_svm 73.11
+eval: f1_svm 78.98
+eval: recall_svm 85.87
+eval: roc_auc_svm 76.32
+-----------------------------------------------------
+test: accuracy_svm 76.78
+test: precision_svm 73.39
+test: f1_svm 78.70
+test: recall_svm 84.83
+test: roc_auc_svm 76.68
+-----------------------------------------------------
+global step 23/99 step-time 70.02s average loss 5.64902 acc 0.78 pre 0.73 f1 0.80 rec 0.90 auc 0.78
+eval: accuracy_svm 77.27
+eval: precision_svm 74.28
+eval: f1_svm 79.35
+eval: recall_svm 85.18
+eval: roc_auc_svm 77.07
+-----------------------------------------------------
+test: accuracy_svm 76.78
+test: precision_svm 73.45
+test: f1_svm 78.67
+test: recall_svm 84.69
+test: roc_auc_svm 76.68
+-----------------------------------------------------
+global step 24/99 step-time 70.12s average loss 5.46679 acc 0.78 pre 0.72 f1 0.80 rec 0.91 auc 0.78
+eval: accuracy_svm 77.77
+eval: precision_svm 74.14
+eval: f1_svm 80.05
+eval: recall_svm 86.98
+eval: roc_auc_svm 77.53
+-----------------------------------------------------
+test: accuracy_svm 77.56
+test: precision_svm 73.97
+test: f1_svm 79.45
+test: recall_svm 85.81
+test: roc_auc_svm 77.46
+-----------------------------------------------------
+global step 25/99 step-time 70.08s average loss 5.16411 acc 0.79 pre 0.73 f1 0.81 rec 0.91 auc 0.79
+eval: accuracy_svm 78.48
+eval: precision_svm 75.03
+eval: f1_svm 80.56
+eval: recall_svm 86.98
+eval: roc_auc_svm 78.26
+-----------------------------------------------------
+test: accuracy_svm 78.34
+test: precision_svm 74.55
+test: f1_svm 80.21
+test: recall_svm 86.80
+test: roc_auc_svm 78.24
+-----------------------------------------------------
+global step 26/99 step-time 69.84s average loss 4.97692 acc 0.79 pre 0.72 f1 0.81 rec 0.92 auc 0.79
+eval: accuracy_svm 77.56
+eval: precision_svm 76.92
+eval: f1_svm 78.59
+eval: recall_svm 80.33
+eval: roc_auc_svm 77.48
+-----------------------------------------------------
+test: accuracy_svm 79.19
+test: precision_svm 78.27
+test: f1_svm 79.83
+test: recall_svm 81.46
+test: roc_auc_svm 79.16
+-----------------------------------------------------
+global step 27/99 step-time 69.95s average loss 4.72882 acc 0.80 pre 0.74 f1 0.82 rec 0.92 auc 0.80
+eval: accuracy_svm 76.70
+eval: precision_svm 72.04
+eval: f1_svm 79.70
+eval: recall_svm 89.20
+eval: roc_auc_svm 76.38
+-----------------------------------------------------
+test: accuracy_svm 77.41
+test: precision_svm 72.34
+test: f1_svm 80.05
+test: recall_svm 89.61
+test: roc_auc_svm 77.27
+-----------------------------------------------------
+global step 28/99 step-time 70.13s average loss 4.55149 acc 0.80 pre 0.75 f1 0.82 rec 0.91 auc 0.80
+eval: accuracy_svm 78.27
+eval: precision_svm 77.23
+eval: f1_svm 79.41
+eval: recall_svm 81.72
+eval: roc_auc_svm 78.18
+-----------------------------------------------------
+test: accuracy_svm 79.40
+test: precision_svm 77.47
+test: f1_svm 80.41
+test: recall_svm 83.57
+test: roc_auc_svm 79.36
+-----------------------------------------------------
+global step 29/99 step-time 69.86s average loss 4.41984 acc 0.79 pre 0.73 f1 0.81 rec 0.92 auc 0.79
+eval: accuracy_svm 78.12
+eval: precision_svm 76.74
+eval: f1_svm 79.41
+eval: recall_svm 82.27
+eval: roc_auc_svm 78.02
+-----------------------------------------------------
+test: accuracy_svm 78.91
+test: precision_svm 77.56
+test: f1_svm 79.73
+test: recall_svm 82.02
+test: roc_auc_svm 78.87
+-----------------------------------------------------
+global step 30/99 step-time 70.05s average loss 4.18622 acc 0.80 pre 0.75 f1 0.82 rec 0.92 auc 0.80
+eval: accuracy_svm 77.98
+eval: precision_svm 76.48
+eval: f1_svm 79.33
+eval: recall_svm 82.41
+eval: roc_auc_svm 77.87
+-----------------------------------------------------
+test: accuracy_svm 79.12
+test: precision_svm 77.07
+test: f1_svm 80.19
+test: recall_svm 83.57
+test: roc_auc_svm 79.07
+-----------------------------------------------------
+global step 31/99 step-time 69.45s average loss 4.05154 acc 0.80 pre 0.75 f1 0.82 rec 0.92 auc 0.80
+eval: accuracy_svm 78.27
+eval: precision_svm 75.06
+eval: f1_svm 80.28
+eval: recall_svm 86.29
+eval: roc_auc_svm 78.06
+-----------------------------------------------------
+test: accuracy_svm 79.26
+test: precision_svm 76.05
+test: f1_svm 80.76
+test: recall_svm 86.10
+test: roc_auc_svm 79.18
+-----------------------------------------------------
+global step 32/99 step-time 71.48s average loss 3.96603 acc 0.80 pre 0.74 f1 0.82 rec 0.92 auc 0.80
+eval: accuracy_svm 79.05
+eval: precision_svm 76.52
+eval: f1_svm 80.68
+eval: recall_svm 85.32
+eval: roc_auc_svm 78.88
+-----------------------------------------------------
+test: accuracy_svm 80.75
+test: precision_svm 78.38
+test: f1_svm 81.80
+test: recall_svm 85.53
+test: roc_auc_svm 80.70
+-----------------------------------------------------
+global step 33/99 step-time 71.11s average loss 3.77792 acc 0.81 pre 0.75 f1 0.83 rec 0.92 auc 0.81
+eval: accuracy_svm 79.12
+eval: precision_svm 81.20
+eval: f1_svm 79.12
+eval: recall_svm 77.15
+eval: roc_auc_svm 79.17
+-----------------------------------------------------
+test: accuracy_svm 79.83
+test: precision_svm 81.85
+test: f1_svm 79.48
+test: recall_svm 77.25
+test: roc_auc_svm 79.86
+-----------------------------------------------------
+global step 34/99 step-time 70.03s average loss 3.63564 acc 0.81 pre 0.76 f1 0.83 rec 0.92 auc 0.81
+eval: accuracy_svm 78.69
+eval: precision_svm 77.62
+eval: f1_svm 79.81
+eval: recall_svm 82.13
+eval: roc_auc_svm 78.60
+-----------------------------------------------------
+test: accuracy_svm 80.11
+test: precision_svm 77.98
+test: f1_svm 81.13
+test: recall_svm 84.55
+test: roc_auc_svm 80.06
+-----------------------------------------------------
+global step 35/99 step-time 70.16s average loss 3.50101 acc 0.81 pre 0.76 f1 0.83 rec 0.92 auc 0.81
+eval: accuracy_svm 79.97
+eval: precision_svm 78.50
+eval: f1_svm 81.12
+eval: recall_svm 83.93
+eval: roc_auc_svm 79.87
+-----------------------------------------------------
+test: accuracy_svm 81.46
+test: precision_svm 80.11
+test: f1_svm 82.14
+test: recall_svm 84.27
+test: roc_auc_svm 81.43
+-----------------------------------------------------
+global step 36/99 step-time 69.55s average loss 3.36310 acc 0.81 pre 0.76 f1 0.83 rec 0.92 auc 0.81
+eval: accuracy_svm 78.62
+eval: precision_svm 77.81
+eval: f1_svm 79.65
+eval: recall_svm 81.58
+eval: roc_auc_svm 78.54
+-----------------------------------------------------
+test: accuracy_svm 80.68
+test: precision_svm 79.57
+test: f1_svm 81.32
+test: recall_svm 83.15
+test: roc_auc_svm 80.65
+-----------------------------------------------------
+global step 37/99 step-time 70.05s average loss 3.30818 acc 0.81 pre 0.76 f1 0.83 rec 0.92 auc 0.81
+eval: accuracy_svm 79.26
+eval: precision_svm 76.67
+eval: f1_svm 80.89
+eval: recall_svm 85.60
+eval: roc_auc_svm 79.10
+-----------------------------------------------------
+test: accuracy_svm 81.11
+test: precision_svm 78.23
+test: f1_svm 82.29
+test: recall_svm 86.80
+test: roc_auc_svm 81.04
+-----------------------------------------------------
+global step 38/99 step-time 69.86s average loss 3.16959 acc 0.82 pre 0.77 f1 0.84 rec 0.92 auc 0.82
+eval: accuracy_svm 79.62
+eval: precision_svm 80.00
+eval: f1_svm 80.17
+eval: recall_svm 80.33
+eval: roc_auc_svm 79.60
+-----------------------------------------------------
+test: accuracy_svm 80.47
+test: precision_svm 81.08
+test: f1_svm 80.57
+test: recall_svm 80.06
+test: roc_auc_svm 80.47
+-----------------------------------------------------
+global step 39/99 step-time 70.00s average loss 3.06519 acc 0.82 pre 0.76 f1 0.83 rec 0.93 auc 0.82
+eval: accuracy_svm 80.11
+eval: precision_svm 79.23
+eval: f1_svm 81.06
+eval: recall_svm 82.96
+eval: roc_auc_svm 80.04
+-----------------------------------------------------
+test: accuracy_svm 82.39
+test: precision_svm 81.10
+test: f1_svm 82.99
+test: recall_svm 84.97
+test: roc_auc_svm 82.36
+-----------------------------------------------------
+global step 40/99 step-time 70.06s average loss 2.98447 acc 0.82 pre 0.76 f1 0.84 rec 0.93 auc 0.82
+eval: accuracy_svm 80.47
+eval: precision_svm 76.20
+eval: f1_svm 82.54
+eval: recall_svm 90.03
+eval: roc_auc_svm 80.22
+-----------------------------------------------------
+test: accuracy_svm 80.04
+test: precision_svm 76.44
+test: f1_svm 81.60
+test: recall_svm 87.50
+test: roc_auc_svm 79.96
+-----------------------------------------------------
+global step 41/99 step-time 70.03s average loss 2.88589 acc 0.82 pre 0.76 f1 0.84 rec 0.93 auc 0.82
+eval: accuracy_svm 79.76
+eval: precision_svm 74.75
+eval: f1_svm 82.24
+eval: recall_svm 91.41
+eval: roc_auc_svm 79.45
+-----------------------------------------------------
+test: accuracy_svm 80.68
+test: precision_svm 75.64
+test: f1_svm 82.68
+test: recall_svm 91.15
+test: roc_auc_svm 80.56
+-----------------------------------------------------
+global step 42/99 step-time 70.03s average loss 2.82520 acc 0.82 pre 0.75 f1 0.84 rec 0.94 auc 0.82
+eval: accuracy_svm 79.33
+eval: precision_svm 74.30
+eval: f1_svm 81.91
+eval: recall_svm 91.27
+eval: roc_auc_svm 79.02
+-----------------------------------------------------
+test: accuracy_svm 80.33
+test: precision_svm 75.20
+test: f1_svm 82.41
+test: recall_svm 91.15
+test: roc_auc_svm 80.20
+-----------------------------------------------------
+global step 43/99 step-time 69.97s average loss 2.70347 acc 0.82 pre 0.76 f1 0.84 rec 0.94 auc 0.82
+eval: accuracy_svm 81.25
+eval: precision_svm 76.20
+eval: f1_svm 83.46
+eval: recall_svm 92.24
+eval: roc_auc_svm 80.96
+-----------------------------------------------------
+test: accuracy_svm 81.75
+test: precision_svm 76.73
+test: f1_svm 83.56
+test: recall_svm 91.71
+test: roc_auc_svm 81.63
+-----------------------------------------------------
+global step 44/99 step-time 74.20s average loss 2.64800 acc 0.82 pre 0.76 f1 0.84 rec 0.93 auc 0.82
+eval: accuracy_svm 78.76
+eval: precision_svm 72.57
+eval: f1_svm 81.98
+eval: recall_svm 94.18
+eval: roc_auc_svm 78.36
+-----------------------------------------------------
+test: accuracy_svm 80.47
+test: precision_svm 74.25
+test: f1_svm 82.95
+test: recall_svm 93.96
+test: roc_auc_svm 80.31
+-----------------------------------------------------
+global step 45/99 step-time 71.12s average loss 2.54999 acc 0.82 pre 0.75 f1 0.84 rec 0.95 auc 0.82
+eval: accuracy_svm 80.11
+eval: precision_svm 75.82
+eval: f1_svm 82.26
+eval: recall_svm 89.89
+eval: roc_auc_svm 79.86
+-----------------------------------------------------
+test: accuracy_svm 82.17
+test: precision_svm 77.87
+test: f1_svm 83.69
+test: recall_svm 90.45
+test: roc_auc_svm 82.08
+-----------------------------------------------------
+global step 46/99 step-time 70.12s average loss 2.48221 acc 0.82 pre 0.76 f1 0.84 rec 0.94 auc 0.82
+eval: accuracy_svm 79.76
+eval: precision_svm 82.09
+eval: f1_svm 79.69
+eval: recall_svm 77.42
+eval: roc_auc_svm 79.82
+-----------------------------------------------------
+test: accuracy_svm 81.82
+test: precision_svm 83.93
+test: f1_svm 81.50
+test: recall_svm 79.21
+test: roc_auc_svm 81.85
+-----------------------------------------------------
+global step 47/99 step-time 70.03s average loss 2.38968 acc 0.83 pre 0.77 f1 0.85 rec 0.94 auc 0.83
+eval: accuracy_svm 80.26
+eval: precision_svm 78.98
+eval: f1_svm 81.32
+eval: recall_svm 83.80
+eval: roc_auc_svm 80.16
+-----------------------------------------------------
+test: accuracy_svm 83.03
+test: precision_svm 81.92
+test: f1_svm 83.55
+test: recall_svm 85.25
+test: roc_auc_svm 83.00
+-----------------------------------------------------
+global step 48/99 step-time 70.09s average loss 2.35730 acc 0.83 pre 0.76 f1 0.84 rec 0.94 auc 0.83
+eval: accuracy_svm 80.75
+eval: precision_svm 79.17
+eval: f1_svm 81.87
+eval: recall_svm 84.76
+eval: roc_auc_svm 80.65
+-----------------------------------------------------
+test: accuracy_svm 81.68
+test: precision_svm 79.63
+test: f1_svm 82.54
+test: recall_svm 85.67
+test: roc_auc_svm 81.63
+-----------------------------------------------------
+global step 49/99 step-time 70.05s average loss 2.27283 acc 0.82 pre 0.76 f1 0.84 rec 0.94 auc 0.82
+eval: accuracy_svm 80.47
+eval: precision_svm 75.84
+eval: f1_svm 82.67
+eval: recall_svm 90.86
+eval: roc_auc_svm 80.20
+-----------------------------------------------------
+test: accuracy_svm 82.17
+test: precision_svm 77.67
+test: f1_svm 83.75
+test: recall_svm 90.87
+test: roc_auc_svm 82.07
+-----------------------------------------------------
+global step 50/99 step-time 69.80s average loss 2.26188 acc 0.83 pre 0.76 f1 0.84 rec 0.94 auc 0.83
+eval: accuracy_svm 79.47
+eval: precision_svm 73.98
+eval: f1_svm 82.22
+eval: recall_svm 92.52
+eval: roc_auc_svm 79.13
+-----------------------------------------------------
+test: accuracy_svm 81.75
+test: precision_svm 76.24
+test: f1_svm 83.72
+test: recall_svm 92.84
+test: roc_auc_svm 81.62
+-----------------------------------------------------
+global step 51/99 step-time 70.16s average loss 2.20667 acc 0.83 pre 0.77 f1 0.84 rec 0.94 auc 0.83
+eval: accuracy_svm 80.68
+eval: precision_svm 78.20
+eval: f1_svm 82.11
+eval: recall_svm 86.43
+eval: roc_auc_svm 80.53
+-----------------------------------------------------
+test: accuracy_svm 82.95
+test: precision_svm 80.03
+test: f1_svm 83.98
+test: recall_svm 88.34
+test: roc_auc_svm 82.89
+-----------------------------------------------------
+global step 52/99 step-time 70.20s average loss 2.12974 acc 0.83 pre 0.77 f1 0.85 rec 0.94 auc 0.83
+eval: accuracy_svm 80.04
+eval: precision_svm 75.91
+eval: f1_svm 82.14
+eval: recall_svm 89.47
+eval: roc_auc_svm 79.80
+-----------------------------------------------------
+test: accuracy_svm 83.17
+test: precision_svm 78.51
+test: f1_svm 84.66
+test: recall_svm 91.85
+test: roc_auc_svm 83.07
+-----------------------------------------------------
+global step 53/99 step-time 70.02s average loss 2.07727 acc 0.83 pre 0.77 f1 0.85 rec 0.94 auc 0.83
+eval: accuracy_svm 80.82
+eval: precision_svm 77.10
+eval: f1_svm 82.65
+eval: recall_svm 89.06
+eval: roc_auc_svm 80.61
+-----------------------------------------------------
+test: accuracy_svm 82.17
+test: precision_svm 78.28
+test: f1_svm 83.56
+test: recall_svm 89.61
+test: roc_auc_svm 82.09
+-----------------------------------------------------
+global step 54/99 step-time 70.05s average loss 2.05963 acc 0.83 pre 0.77 f1 0.84 rec 0.94 auc 0.83
+eval: accuracy_svm 81.32
+eval: precision_svm 78.02
+eval: f1_svm 82.93
+eval: recall_svm 88.50
+eval: roc_auc_svm 81.13
+-----------------------------------------------------
+test: accuracy_svm 82.88
+test: precision_svm 79.25
+test: f1_svm 84.11
+test: recall_svm 89.61
+test: roc_auc_svm 82.81
+-----------------------------------------------------
+global step 55/99 step-time 70.05s average loss 2.02334 acc 0.83 pre 0.77 f1 0.84 rec 0.94 auc 0.83
+eval: accuracy_svm 81.04
+eval: precision_svm 76.12
+eval: f1_svm 83.24
+eval: recall_svm 91.83
+eval: roc_auc_svm 80.75
+-----------------------------------------------------
+test: accuracy_svm 82.60
+test: precision_svm 77.25
+test: f1_svm 84.38
+test: recall_svm 92.98
+test: roc_auc_svm 82.48
+-----------------------------------------------------
+global step 56/99 step-time 72.64s average loss 1.94331 acc 0.84 pre 0.77 f1 0.85 rec 0.95 auc 0.84
+eval: accuracy_svm 81.39
+eval: precision_svm 77.98
+eval: f1_svm 83.03
+eval: recall_svm 88.78
+eval: roc_auc_svm 81.20
+-----------------------------------------------------
+test: accuracy_svm 83.45
+test: precision_svm 79.68
+test: f1_svm 84.66
+test: recall_svm 90.31
+test: roc_auc_svm 83.37
+-----------------------------------------------------
+global step 57/99 step-time 71.00s average loss 1.93976 acc 0.83 pre 0.76 f1 0.85 rec 0.95 auc 0.83
+eval: accuracy_svm 81.04
+eval: precision_svm 76.36
+eval: f1_svm 83.15
+eval: recall_svm 91.27
+eval: roc_auc_svm 80.77
+-----------------------------------------------------
+test: accuracy_svm 82.67
+test: precision_svm 78.40
+test: f1_svm 84.11
+test: recall_svm 90.73
+test: roc_auc_svm 82.58
+-----------------------------------------------------
+global step 58/99 step-time 70.59s average loss 1.86750 acc 0.83 pre 0.77 f1 0.85 rec 0.95 auc 0.83
+eval: accuracy_svm 80.75
+eval: precision_svm 76.56
+eval: f1_svm 82.75
+eval: recall_svm 90.03
+eval: roc_auc_svm 80.51
+-----------------------------------------------------
+test: accuracy_svm 83.17
+test: precision_svm 78.51
+test: f1_svm 84.66
+test: recall_svm 91.85
+test: roc_auc_svm 83.07
+-----------------------------------------------------
+global step 59/99 step-time 70.17s average loss 1.84143 acc 0.83 pre 0.77 f1 0.85 rec 0.95 auc 0.83
+eval: accuracy_svm 80.89
+eval: precision_svm 77.13
+eval: f1_svm 82.72
+eval: recall_svm 89.20
+eval: roc_auc_svm 80.68
+-----------------------------------------------------
+test: accuracy_svm 82.24
+test: precision_svm 78.03
+test: f1_svm 83.72
+test: recall_svm 90.31
+test: roc_auc_svm 82.15
+-----------------------------------------------------
+global step 60/99 step-time 70.14s average loss 1.80609 acc 0.83 pre 0.77 f1 0.85 rec 0.96 auc 0.83
+eval: accuracy_svm 81.11
+eval: precision_svm 77.40
+eval: f1_svm 82.88
+eval: recall_svm 89.20
+eval: roc_auc_svm 80.90
+-----------------------------------------------------
+test: accuracy_svm 83.45
+test: precision_svm 80.20
+test: f1_svm 84.52
+test: recall_svm 89.33
+test: roc_auc_svm 83.38
+-----------------------------------------------------
+global step 61/99 step-time 70.05s average loss 1.76968 acc 0.83 pre 0.77 f1 0.85 rec 0.95 auc 0.83
+eval: accuracy_svm 81.18
+eval: precision_svm 75.70
+eval: f1_svm 83.55
+eval: recall_svm 93.21
+eval: roc_auc_svm 80.86
+-----------------------------------------------------
+test: accuracy_svm 82.60
+test: precision_svm 76.87
+test: f1_svm 84.50
+test: recall_svm 93.82
+test: roc_auc_svm 82.47
+-----------------------------------------------------
+global step 62/99 step-time 70.36s average loss 1.74954 acc 0.83 pre 0.77 f1 0.85 rec 0.95 auc 0.83
+eval: accuracy_svm 80.33
+eval: precision_svm 74.69
+eval: f1_svm 82.93
+eval: recall_svm 93.21
+eval: roc_auc_svm 79.99
+-----------------------------------------------------
+test: accuracy_svm 81.61
+test: precision_svm 75.77
+test: f1_svm 83.72
+test: recall_svm 93.54
+test: roc_auc_svm 81.47
+-----------------------------------------------------
+global step 63/99 step-time 69.86s average loss 1.72326 acc 0.83 pre 0.76 f1 0.85 rec 0.96 auc 0.83
+eval: accuracy_svm 80.97
+eval: precision_svm 74.78
+eval: f1_svm 83.64
+eval: recall_svm 94.88
+eval: roc_auc_svm 80.60
+-----------------------------------------------------
+test: accuracy_svm 81.61
+test: precision_svm 75.42
+test: f1_svm 83.84
+test: recall_svm 94.38
+test: roc_auc_svm 81.46
+-----------------------------------------------------
+global step 64/99 step-time 69.92s average loss 1.68941 acc 0.83 pre 0.77 f1 0.85 rec 0.96 auc 0.83
+eval: accuracy_svm 80.82
+eval: precision_svm 78.11
+eval: f1_svm 82.31
+eval: recall_svm 86.98
+eval: roc_auc_svm 80.66
+-----------------------------------------------------
+test: accuracy_svm 83.31
+test: precision_svm 81.26
+test: f1_svm 84.07
+test: recall_svm 87.08
+test: roc_auc_svm 83.27
+-----------------------------------------------------
+global step 65/99 step-time 70.28s average loss 1.66537 acc 0.83 pre 0.77 f1 0.85 rec 0.95 auc 0.83
+eval: accuracy_svm 81.25
+eval: precision_svm 78.00
+eval: f1_svm 82.86
+eval: recall_svm 88.37
+eval: roc_auc_svm 81.06
+-----------------------------------------------------
+test: accuracy_svm 83.38
+test: precision_svm 80.18
+test: f1_svm 84.44
+test: recall_svm 89.19
+test: roc_auc_svm 83.31
+-----------------------------------------------------
+global step 66/99 step-time 70.25s average loss 1.64639 acc 0.83 pre 0.77 f1 0.85 rec 0.96 auc 0.83
+eval: accuracy_svm 79.19
+eval: precision_svm 72.89
+eval: f1_svm 82.34
+eval: recall_svm 94.60
+eval: roc_auc_svm 78.79
+-----------------------------------------------------
+test: accuracy_svm 79.97
+test: precision_svm 73.89
+test: f1_svm 82.51
+test: recall_svm 93.40
+test: roc_auc_svm 79.82
+-----------------------------------------------------
+global step 67/99 step-time 72.39s average loss 1.60893 acc 0.83 pre 0.77 f1 0.85 rec 0.96 auc 0.83
+eval: accuracy_svm 81.53
+eval: precision_svm 77.57
+eval: f1_svm 83.33
+eval: recall_svm 90.03
+eval: roc_auc_svm 81.31
+-----------------------------------------------------
+test: accuracy_svm 82.95
+test: precision_svm 79.21
+test: f1_svm 84.21
+test: recall_svm 89.89
+test: roc_auc_svm 82.87
+-----------------------------------------------------
+global step 68/99 step-time 72.55s average loss 1.59109 acc 0.83 pre 0.77 f1 0.85 rec 0.96 auc 0.83
+eval: accuracy_svm 81.53
+eval: precision_svm 76.43
+eval: f1_svm 83.71
+eval: recall_svm 92.52
+eval: roc_auc_svm 81.25
+-----------------------------------------------------
+test: accuracy_svm 83.17
+test: precision_svm 77.91
+test: f1_svm 84.84
+test: recall_svm 93.12
+test: roc_auc_svm 83.05
+-----------------------------------------------------
+global step 69/99 step-time 70.34s average loss 1.57350 acc 0.83 pre 0.77 f1 0.85 rec 0.96 auc 0.83
+eval: accuracy_svm 82.39
+eval: precision_svm 77.24
+eval: f1_svm 84.42
+eval: recall_svm 93.07
+eval: roc_auc_svm 82.11
+-----------------------------------------------------
+test: accuracy_svm 84.02
+test: precision_svm 79.02
+test: f1_svm 85.49
+test: recall_svm 93.12
+test: roc_auc_svm 83.92
+-----------------------------------------------------
+global step 70/99 step-time 70.25s average loss 1.55615 acc 0.83 pre 0.77 f1 0.85 rec 0.96 auc 0.83
+eval: accuracy_svm 81.75
+eval: precision_svm 77.91
+eval: f1_svm 83.47
+eval: recall_svm 89.89
+eval: roc_auc_svm 81.53
+-----------------------------------------------------
+test: accuracy_svm 84.09
+test: precision_svm 80.35
+test: f1_svm 85.22
+test: recall_svm 90.73
+test: roc_auc_svm 84.01
+-----------------------------------------------------
+global step 71/99 step-time 70.08s average loss 1.51341 acc 0.84 pre 0.77 f1 0.85 rec 0.96 auc 0.84
+eval: accuracy_svm 81.11
+eval: precision_svm 75.97
+eval: f1_svm 83.38
+eval: recall_svm 92.38
+eval: roc_auc_svm 80.81
+-----------------------------------------------------
+test: accuracy_svm 83.38
+test: precision_svm 78.18
+test: f1_svm 85.00
+test: recall_svm 93.12
+test: roc_auc_svm 83.27
+-----------------------------------------------------
+global step 72/99 step-time 70.23s average loss 1.49167 acc 0.84 pre 0.77 f1 0.86 rec 0.96 auc 0.84
+eval: accuracy_svm 81.53
+eval: precision_svm 76.13
+eval: f1_svm 83.81
+eval: recall_svm 93.21
+eval: roc_auc_svm 81.23
+-----------------------------------------------------
+test: accuracy_svm 82.95
+test: precision_svm 77.38
+test: f1_svm 84.75
+test: recall_svm 93.68
+test: roc_auc_svm 82.83
+-----------------------------------------------------
+global step 73/99 step-time 69.98s average loss 1.48091 acc 0.84 pre 0.77 f1 0.85 rec 0.96 auc 0.84
+eval: accuracy_svm 82.67
+eval: precision_svm 78.73
+eval: f1_svm 84.30
+eval: recall_svm 90.72
+eval: roc_auc_svm 82.46
+-----------------------------------------------------
+test: accuracy_svm 82.74
+test: precision_svm 80.10
+test: f1_svm 83.70
+test: recall_svm 87.64
+test: roc_auc_svm 82.69
+-----------------------------------------------------
+global step 74/99 step-time 70.19s average loss 1.48574 acc 0.83 pre 0.77 f1 0.85 rec 0.96 auc 0.83
+eval: accuracy_svm 81.68
+eval: precision_svm 76.98
+eval: f1_svm 83.69
+eval: recall_svm 91.69
+eval: roc_auc_svm 81.41
+-----------------------------------------------------
+test: accuracy_svm 83.45
+test: precision_svm 78.89
+test: f1_svm 84.88
+test: recall_svm 91.85
+test: roc_auc_svm 83.36
+-----------------------------------------------------
+global step 75/99 step-time 70.23s average loss 1.46158 acc 0.83 pre 0.77 f1 0.85 rec 0.96 auc 0.83
+eval: accuracy_svm 81.68
+eval: precision_svm 76.54
+eval: f1_svm 83.83
+eval: recall_svm 92.66
+eval: roc_auc_svm 81.39
+-----------------------------------------------------
+test: accuracy_svm 84.23
+test: precision_svm 79.24
+test: f1_svm 85.68
+test: recall_svm 93.26
+test: roc_auc_svm 84.13
+-----------------------------------------------------
+global step 76/99 step-time 70.25s average loss 1.42205 acc 0.84 pre 0.77 f1 0.86 rec 0.96 auc 0.84
+eval: accuracy_svm 81.96
+eval: precision_svm 77.59
+eval: f1_svm 83.82
+eval: recall_svm 91.14
+eval: roc_auc_svm 81.72
+-----------------------------------------------------
+test: accuracy_svm 82.81
+test: precision_svm 78.66
+test: f1_svm 84.20
+test: recall_svm 90.59
+test: roc_auc_svm 82.72
+-----------------------------------------------------
+global step 77/99 step-time 70.11s average loss 1.39413 acc 0.84 pre 0.78 f1 0.86 rec 0.96 auc 0.84
+eval: accuracy_svm 81.11
+eval: precision_svm 76.76
+eval: f1_svm 83.10
+eval: recall_svm 90.58
+eval: roc_auc_svm 80.86
+-----------------------------------------------------
+test: accuracy_svm 84.02
+test: precision_svm 80.25
+test: f1_svm 85.17
+test: recall_svm 90.73
+test: roc_auc_svm 83.94
+-----------------------------------------------------
+global step 78/99 step-time 70.06s average loss 1.39386 acc 0.84 pre 0.77 f1 0.86 rec 0.97 auc 0.84
+eval: accuracy_svm 81.89
+eval: precision_svm 78.03
+eval: f1_svm 83.60
+eval: recall_svm 90.03
+eval: roc_auc_svm 81.68
+-----------------------------------------------------
+test: accuracy_svm 82.88
+test: precision_svm 80.23
+test: f1_svm 83.84
+test: recall_svm 87.78
+test: roc_auc_svm 82.83
+-----------------------------------------------------
+global step 79/99 step-time 70.59s average loss 1.37154 acc 0.84 pre 0.78 f1 0.86 rec 0.95 auc 0.84
+eval: accuracy_svm 81.25
+eval: precision_svm 75.44
+eval: f1_svm 83.72
+eval: recall_svm 94.04
+eval: roc_auc_svm 80.91
+-----------------------------------------------------
+test: accuracy_svm 83.74
+test: precision_svm 77.92
+test: f1_svm 85.48
+test: recall_svm 94.66
+test: roc_auc_svm 83.61
+-----------------------------------------------------
+global step 80/99 step-time 72.45s average loss 1.36338 acc 0.84 pre 0.77 f1 0.86 rec 0.96 auc 0.84
+eval: accuracy_svm 81.46
+eval: precision_svm 78.21
+eval: f1_svm 83.04
+eval: recall_svm 88.50
+eval: roc_auc_svm 81.28
+-----------------------------------------------------
+test: accuracy_svm 83.74
+test: precision_svm 80.38
+test: f1_svm 84.80
+test: recall_svm 89.75
+test: roc_auc_svm 83.67
+-----------------------------------------------------
+global step 81/99 step-time 70.38s average loss 1.34194 acc 0.84 pre 0.78 f1 0.86 rec 0.96 auc 0.84
+eval: accuracy_svm 81.18
+eval: precision_svm 75.59
+eval: f1_svm 83.59
+eval: recall_svm 93.49
+eval: roc_auc_svm 80.86
+-----------------------------------------------------
+test: accuracy_svm 83.10
+test: precision_svm 77.56
+test: f1_svm 84.86
+test: recall_svm 93.68
+test: roc_auc_svm 82.97
+-----------------------------------------------------
+global step 82/99 step-time 69.86s average loss 1.32532 acc 0.84 pre 0.78 f1 0.86 rec 0.96 auc 0.84
+eval: accuracy_svm 81.68
+eval: precision_svm 78.09
+eval: f1_svm 83.33
+eval: recall_svm 89.34
+eval: roc_auc_svm 81.48
+-----------------------------------------------------
+test: accuracy_svm 83.88
+test: precision_svm 81.05
+test: f1_svm 84.80
+test: recall_svm 88.90
+test: roc_auc_svm 83.82
+-----------------------------------------------------
+global step 83/99 step-time 70.00s average loss 1.32242 acc 0.84 pre 0.78 f1 0.86 rec 0.96 auc 0.84
+eval: accuracy_svm 81.46
+eval: precision_svm 76.71
+eval: f1_svm 83.53
+eval: recall_svm 91.69
+eval: roc_auc_svm 81.19
+-----------------------------------------------------
+test: accuracy_svm 83.52
+test: precision_svm 78.64
+test: f1_svm 85.03
+test: recall_svm 92.56
+test: roc_auc_svm 83.42
+-----------------------------------------------------
+global step 84/99 step-time 70.30s average loss 1.30843 acc 0.84 pre 0.77 f1 0.86 rec 0.96 auc 0.84
+eval: accuracy_svm 80.47
+eval: precision_svm 78.04
+eval: f1_svm 81.90
+eval: recall_svm 86.15
+eval: roc_auc_svm 80.32
+-----------------------------------------------------
+test: accuracy_svm 83.81
+test: precision_svm 81.76
+test: f1_svm 84.53
+test: recall_svm 87.50
+test: roc_auc_svm 83.76
+-----------------------------------------------------
+global step 85/99 step-time 70.30s average loss 1.27101 acc 0.85 pre 0.78 f1 0.86 rec 0.97 auc 0.85
+eval: accuracy_svm 81.75
+eval: precision_svm 76.21
+eval: f1_svm 84.03
+eval: recall_svm 93.63
+eval: roc_auc_svm 81.44
+-----------------------------------------------------
+test: accuracy_svm 83.95
+test: precision_svm 78.19
+test: f1_svm 85.64
+test: recall_svm 94.66
+test: roc_auc_svm 83.83
+-----------------------------------------------------
+global step 86/99 step-time 70.02s average loss 1.32771 acc 0.83 pre 0.77 f1 0.85 rec 0.96 auc 0.83
+eval: accuracy_svm 79.33
+eval: precision_svm 71.83
+eval: f1_svm 82.97
+eval: recall_svm 98.20
+eval: roc_auc_svm 78.84
+-----------------------------------------------------
+test: accuracy_svm 80.68
+test: precision_svm 72.96
+test: f1_svm 83.71
+test: recall_svm 98.17
+test: roc_auc_svm 80.48
+-----------------------------------------------------
+global step 87/99 step-time 70.33s average loss 1.27368 acc 0.84 pre 0.77 f1 0.86 rec 0.96 auc 0.84
+eval: accuracy_svm 81.75
+eval: precision_svm 77.51
+eval: f1_svm 83.60
+eval: recall_svm 90.72
+eval: roc_auc_svm 81.51
+-----------------------------------------------------
+test: accuracy_svm 84.09
+test: precision_svm 79.68
+test: f1_svm 85.40
+test: recall_svm 91.99
+test: roc_auc_svm 84.00
+-----------------------------------------------------
+global step 88/99 step-time 70.08s average loss 1.25849 acc 0.84 pre 0.78 f1 0.86 rec 0.96 auc 0.84
+eval: accuracy_svm 82.17
+eval: precision_svm 76.73
+eval: f1_svm 84.34
+eval: recall_svm 93.63
+eval: roc_auc_svm 81.87
+-----------------------------------------------------
+test: accuracy_svm 82.95
+test: precision_svm 77.57
+test: f1_svm 84.69
+test: recall_svm 93.26
+test: roc_auc_svm 82.84
+-----------------------------------------------------
+global step 89/99 step-time 70.34s average loss 1.25079 acc 0.84 pre 0.77 f1 0.86 rec 0.97 auc 0.84
+eval: accuracy_svm 82.32
+eval: precision_svm 77.15
+eval: f1_svm 84.37
+eval: recall_svm 93.07
+eval: roc_auc_svm 82.03
+-----------------------------------------------------
+test: accuracy_svm 83.59
+test: precision_svm 78.46
+test: f1_svm 85.16
+test: recall_svm 93.12
+test: roc_auc_svm 83.48
+-----------------------------------------------------
+global step 90/99 step-time 69.91s average loss 1.22105 acc 0.85 pre 0.78 f1 0.86 rec 0.97 auc 0.85
+eval: accuracy_svm 82.39
+eval: precision_svm 76.93
+eval: f1_svm 84.52
+eval: recall_svm 93.77
+eval: roc_auc_svm 82.09
+-----------------------------------------------------
+test: accuracy_svm 84.30
+test: precision_svm 78.85
+test: f1_svm 85.86
+test: recall_svm 94.24
+test: roc_auc_svm 84.19
+-----------------------------------------------------
+global step 91/99 step-time 73.08s average loss 1.22147 acc 0.85 pre 0.78 f1 0.86 rec 0.96 auc 0.85
+eval: accuracy_svm 83.03
+eval: precision_svm 76.63
+eval: f1_svm 85.33
+eval: recall_svm 96.26
+eval: roc_auc_svm 82.68
+-----------------------------------------------------
+test: accuracy_svm 84.02
+test: precision_svm 78.41
+test: f1_svm 85.66
+test: recall_svm 94.38
+test: roc_auc_svm 83.90
+-----------------------------------------------------
+global step 92/99 step-time 71.72s average loss 1.20945 acc 0.84 pre 0.78 f1 0.86 rec 0.96 auc 0.84
+eval: accuracy_svm 82.17
+eval: precision_svm 75.85
+eval: f1_svm 84.63
+eval: recall_svm 95.71
+eval: roc_auc_svm 81.82
+-----------------------------------------------------
+test: accuracy_svm 83.24
+test: precision_svm 76.80
+test: f1_svm 85.25
+test: recall_svm 95.79
+test: roc_auc_svm 83.09
+-----------------------------------------------------
+global step 93/99 step-time 70.48s average loss 1.17784 acc 0.85 pre 0.78 f1 0.86 rec 0.97 auc 0.85
+eval: accuracy_svm 82.39
+eval: precision_svm 76.63
+eval: f1_svm 84.62
+eval: recall_svm 94.46
+eval: roc_auc_svm 82.07
+-----------------------------------------------------
+test: accuracy_svm 83.95
+test: precision_svm 78.45
+test: f1_svm 85.57
+test: recall_svm 94.10
+test: roc_auc_svm 83.83
+-----------------------------------------------------
+global step 94/99 step-time 69.88s average loss 1.19825 acc 0.84 pre 0.77 f1 0.86 rec 0.96 auc 0.84
+eval: accuracy_svm 81.68
+eval: precision_svm 75.00
+eval: f1_svm 84.36
+eval: recall_svm 96.40
+eval: roc_auc_svm 81.29
+-----------------------------------------------------
+test: accuracy_svm 82.88
+test: precision_svm 75.63
+test: f1_svm 85.22
+test: recall_svm 97.61
+test: roc_auc_svm 82.71
+-----------------------------------------------------
+global step 95/99 step-time 70.19s average loss 1.16774 acc 0.85 pre 0.78 f1 0.86 rec 0.96 auc 0.85
+eval: accuracy_svm 82.24
+eval: precision_svm 76.94
+eval: f1_svm 84.36
+eval: recall_svm 93.35
+eval: roc_auc_svm 81.95
+-----------------------------------------------------
+test: accuracy_svm 84.23
+test: precision_svm 79.45
+test: f1_svm 85.62
+test: recall_svm 92.84
+test: roc_auc_svm 84.13
+-----------------------------------------------------
+global step 96/99 step-time 69.98s average loss 1.17741 acc 0.84 pre 0.77 f1 0.86 rec 0.97 auc 0.84
+eval: accuracy_svm 81.96
+eval: precision_svm 75.27
+eval: f1_svm 84.59
+eval: recall_svm 96.54
+eval: roc_auc_svm 81.58
+-----------------------------------------------------
+test: accuracy_svm 83.95
+test: precision_svm 80.12
+test: f1_svm 87.78
+test: recall_svm 97.05
+test: roc_auc_svm 83.80
+-----------------------------------------------------
+global step 97/99 step-time 69.91s average loss 1.13616 acc 0.85 pre 0.78 f1 0.86 rec 0.97 auc 0.85
+eval: accuracy_svm 81.96
+eval: precision_svm 75.77
+eval: f1_svm 84.42
+eval: recall_svm 95.29
+eval: roc_auc_svm 81.61
+-----------------------------------------------------
+test: accuracy_svm 82.81
+test: precision_svm 76.58
+test: f1_svm 84.84
+test: recall_svm 95.08
+test: roc_auc_svm 82.67
+-----------------------------------------------------
+global step 98/99 step-time 70.19s average loss 1.11790 acc 0.85 pre 0.78 f1 0.86 rec 0.97 auc 0.85
+eval: accuracy_svm 82.46
+eval: precision_svm 77.33
+eval: f1_svm 84.48
+eval: recall_svm 93.07
+eval: roc_auc_svm 82.18
+-----------------------------------------------------
+test: accuracy_svm 84.02
+test: precision_svm 78.95
+test: f1_svm 85.51
+test: recall_svm 93.26
+test: roc_auc_svm 83.91
+-----------------------------------------------------
+global step 99/99 step-time 70.23s average loss 1.10829 acc 0.85 pre 0.78 f1 0.86 rec 0.97 auc 0.85
+eval: accuracy_svm 81.32
+eval: precision_svm 74.29
+eval: f1_svm 84.22
+eval: recall_svm 97.23
+eval: roc_auc_svm 80.90
+-----------------------------------------------------
+test: accuracy_svm 82.95
+test: precision_svm 75.54
+test: f1_svm 85.33
+test: recall_svm 98.03
+test: roc_auc_svm 82.78
+-----------------------------------------------------
+Finish training process.

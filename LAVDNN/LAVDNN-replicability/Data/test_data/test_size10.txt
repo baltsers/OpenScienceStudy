@@ -1,0 +1,27 @@
+> c:\users\gillig\lavdnn-reproducibility\code\predict_vul.py(66)<module>()
+-> for i in range(1,len(preds)):
+(Pdb) preds
+array([[0.08222679, 0.9214154 ],
+       [0.08258421, 0.9217463 ],
+       [0.10274638, 0.9037991 ],
+       ...,
+       [0.16312432, 0.854788  ],
+       [0.05594369, 0.9483726 ],
+       [0.10773208, 0.90120625]], dtype=float32)
+(Pdb) c
+> c:\users\gillig\lavdnn-reproducibility\code\predict_vul.py(80)<module>()
+-> print("------------------------------------------------------------")
+(Pdb) TP
+0
+(Pdb) FP
+5
+(Pdb) TN
+8077
+(Pdb) FN
+154
+(Pdb) c
+------------------------------------------------------------
+Traceback (most recent call last):
+  File ".\Predict_Vul.py", line 80, in <module>
+    print("------------------------------------------------------------")
+ZeroDivisionError: float division by zero

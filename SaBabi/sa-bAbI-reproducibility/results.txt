@@ -1,0 +1,121 @@
+Stats:
+        Number of examples: 153600
+                Train: 122880   Test: 30720
+        Maximum number of lines (blanks removed): 27
+        Maximum number of tokens per line: 15
+        Number of unique tokens: 218
+
+Spot check:
+        0 ['<line 2>', 'int', 'main', '(', ')']
+        0 ['<line 3>', '{']
+        0 ['<line 4>', 'int', 'entity_6', ';']
+        0 ['<line 5>', 'int', 'entity_5', ';']
+        0 ['<line 6>', 'char', 'entity_3', '[', '25', ']', ';']
+        0 ['<line 7>', 'char', 'entity_2', '[', '14', ']', ';']
+        0 ['<line 8>', 'int', 'entity_4', ';']
+        0 ['<line 9>', 'entity_6', '=', '54', ';']
+        0 ['<line 10>', 'int', 'entity_7', ';']
+        4 ['<line 11>', 'entity_3', '[', 'entity_6', ']', '=', "'L'", ';']
+        0 ['<line 12>', 'entity_5', '=', '69', ';']
+        0 ['<line 13>', 'entity_4', '=', 'rand', '(', ')', ';']
+        0 ['<line 14>', 'if', '(', 'entity_4', '<', 'entity_5', ')', '{']
+        0 ['<line 15>', '}', 'else', '{']
+        0 ['<line 16>', 'entity_4', '=', '39', ';']
+        0 ['<line 17>', '}']
+        0 ['<line 18>', 'for', '(', 'entity_7', '=', '9', ';', 'entity_7', '<', 'entity_4', ';', 'entity_7', '++', ')', '{']
+        0 ['<line 19>', '}']
+        2 ['<line 20>', 'entity_2', '[', 'entity_7', ']', '=', "'g'", ';']
+        0 ['<line 21>', 'int', 'entity_9', ';']
+        0 ['<line 22>', 'entity_9', '=', '33', ';']
+        0 ['<line 23>', 'char', 'entity_8', '[', '4', ']', ';']
+        4 ['<line 24>', 'entity_8', '[', 'entity_9', ']', '=', "'8'", ';']
+        0 ['<line 25>', 'return', '0', ';']
+        0 ['<line 26>', '}']
+Saving data...
+Done.
+=====Beginning experiment 1 of 10=====
+Epoch 1/30
+2020-12-27 21:48:32.793703: I tensorflow/core/platform/cpu_feature_guard.cc:141] Your CPU supports instructions that this TensorFlow binary was not compiled to use: SSE4.1 SSE4.2
+2020-12-27 21:48:33.056331: I tensorflow/core/common_runtime/process_util.cc:69] Creating new thread pool with default inter op setting: 2. Tune using inter_op_parallelism_threads for best performance.
+3413/3413 [==============================] - 1874s 549ms/step - loss: 1.2307 - val_loss: 1.1491
+Epoch 2/30
+3413/3413 [==============================] - 1808s 530ms/step - loss: 0.9678 - val_loss: 0.5749
+Epoch 3/30
+3413/3413 [==============================] - 1810s 530ms/step - loss: 0.6365 - val_loss: 0.4276
+Epoch 4/30
+3413/3413 [==============================] - 1804s 529ms/step - loss: 0.5409 - val_loss: 0.3353
+Epoch 5/30
+3413/3413 [==============================] - 1815s 532ms/step - loss: 0.5021 - val_loss: 0.3288
+Epoch 6/30
+3413/3413 [==============================] - 1812s 531ms/step - loss: 0.4809 - val_loss: 0.2896
+Epoch 7/30
+3413/3413 [==============================] - 1813s 531ms/step - loss: 0.4681 - val_loss: 0.2890
+Epoch 8/30
+3413/3413 [==============================] - 1812s 531ms/step - loss: 0.4615 - val_loss: 0.2851
+Epoch 9/30
+3413/3413 [==============================] - 1834s 537ms/step - loss: 0.4509 - val_loss: 0.2642
+Epoch 10/30
+3413/3413 [==============================] - 1840s 539ms/step - loss: 0.4508 - val_loss: 0.2574
+Epoch 11/30
+3413/3413 [==============================] - 1808s 530ms/step - loss: 0.4464 - val_loss: 0.2636
+Epoch 12/30
+3413/3413 [==============================] - 1807s 530ms/step - loss: 0.4405 - val_loss: 0.2706
+Epoch 13/30
+3413/3413 [==============================] - 1847s 541ms/step - loss: 0.4402 - val_loss: 0.2663
+Epoch 14/30
+3413/3413 [==============================] - 1837s 538ms/step - loss: 0.4352 - val_loss: 0.2551
+Epoch 15/30
+3413/3413 [==============================] - 1832s 537ms/step - loss: 0.4314 - val_loss: 0.2591
+Epoch 16/30
+3413/3413 [==============================] - 1805s 529ms/step - loss: 0.4334 - val_loss: 0.2513
+Epoch 17/30
+3413/3413 [==============================] - 1836s 538ms/step - loss: 0.4297 - val_loss: 0.2665
+Epoch 18/30
+3413/3413 [==============================] - 1878s 550ms/step - loss: 0.4251 - val_loss: 0.2481
+Epoch 19/30
+3413/3413 [==============================] - 1834s 537ms/step - loss: 0.4250 - val_loss: 0.2474
+Epoch 20/30
+3413/3413 [==============================] - 1808s 530ms/step - loss: 0.4231 - val_loss: 0.2718
+Epoch 21/30
+3413/3413 [==============================] - 1833s 537ms/step - loss: 0.4237 - val_loss: 0.2489
+Epoch 22/30
+3413/3413 [==============================] - 1834s 537ms/step - loss: 0.4216 - val_loss: 0.2482
+Epoch 23/30
+3413/3413 [==============================] - 1831s 536ms/step - loss: 0.4152 - val_loss: 0.2413
+Epoch 24/30
+3413/3413 [==============================] - 1855s 544ms/step - loss: 0.4139 - val_loss: 0.2383
+Epoch 25/30
+3413/3413 [==============================] - 1834s 537ms/step - loss: 0.4143 - val_loss: 0.2378
+Epoch 26/30
+3413/3413 [==============================] - 1801s 528ms/step - loss: 0.4139 - val_loss: 0.2319
+Epoch 27/30
+3413/3413 [==============================] - 1845s 540ms/step - loss: 0.4140 - val_loss: 0.2434
+Epoch 28/30
+3413/3413 [==============================] - 1809s 530ms/step - loss: 0.4115 - val_loss: 0.2263
+Epoch 29/30
+3413/3413 [==============================] - 1835s 538ms/step - loss: 0.4091 - val_loss: 0.2177
+Epoch 30/30
+3413/3413 [==============================] - 1831s 536ms/step - loss: 0.4126 - val_loss: 0.2455
+[[239  44   0   0]
+ [ 11 206   0   0]
+ [  0   0 243  24]
+ [  0   0   7 226]]
+/home/auto/sa-bAbI/working/sa-train-153600/models/model_0.h5
+
+
+/home/auto/sa-bAbI/working/sa-train-153600/models/model_0.h5
+
+
+>>> TN=239+243
+>>> TP=206+226
+>>> FP=44+24
+>>> FN=11+7
+>>> Recall=TP/(TP+FN)
+>>> Precision=TP/(TP+FP)
+>>> F1=2*Recall*Precision/(Recall+Precision)
+>>> Recall
+0.96
+>>> Precision
+0.864
+>>> F1
+0.9094736842105263
